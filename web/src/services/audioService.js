@@ -204,8 +204,9 @@ class AudioService {
             clearTimeout(startTimer);
             startTimer = null;
           }
-          // Safety fallback timeout (max 12s) just in case onended doesn't fire
-          maxPlaybackTimer = setTimeout(() => finish(true), 12000);
+          // Safety fallback timeout scaled for long multi-sentence dialogue lines
+          const maxMs = Math.min(25000, Math.max(12000, (text?.length || 20) * 450));
+          maxPlaybackTimer = setTimeout(() => finish(true), maxMs);
         };
 
         // 3. Audio ended naturally -> successful completion (prevents fallback from running!)
@@ -307,7 +308,8 @@ class AudioService {
           resolve(true);
         };
 
-        const timeoutId = setTimeout(finish, 5000);
+        const timeoutMs = Math.min(25000, Math.max(8000, text.length * 400));
+        const timeoutId = setTimeout(finish, timeoutMs);
 
         const utterance = new SpeechSynthesisUtterance(text);
         if (typeof window !== 'undefined') {
@@ -368,7 +370,8 @@ class AudioService {
         };
 
         // Safety timeout
-        const timeoutId = setTimeout(finish, 5000);
+        const timeoutMs = Math.min(25000, Math.max(8000, text.length * 400));
+        const timeoutId = setTimeout(finish, timeoutMs);
 
         const utterance = new SpeechSynthesisUtterance(text);
         if (typeof window !== 'undefined') {

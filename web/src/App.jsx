@@ -124,7 +124,7 @@ export default function App() {
           <span>24 Lessons • Verbs Studio • 110 Kanji • Listening & Grammar</span>
           <span>•</span>
           <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-stone-800 text-stone-400 border border-white/5">
-            v0.0.4
+            v0.0.5
           </span>
         </div>
         <div className="text-[11px] text-stone-600">

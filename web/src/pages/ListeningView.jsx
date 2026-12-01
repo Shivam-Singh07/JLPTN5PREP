@@ -1,13 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Headphones, 
   Eye, 
   EyeOff, 
   Play, 
-  Volume2, 
-  CheckCircle, 
-  Sparkles, 
-  HelpCircle 
+  Square
 } from 'lucide-react';
 import n5Data from '../data/n5Data';
 import AudioButton from '../components/AudioButton';
@@ -17,9 +14,26 @@ export default function ListeningView() {
   const [selectedChapter, setSelectedChapter] = useState(1);
   const [revealedIds, setRevealedIds] = useState(new Set());
   const [showAllText, setShowAllText] = useState(false);
+  const [isPlayingAll, setIsPlayingAll] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const playTokenRef = useRef(0);
 
   const currentListening = n5Data.listening.find(l => l.chapter === selectedChapter) || n5Data.listening[0];
   const exercises = currentListening?.exercises || [];
+
+  const stopPlayAll = () => {
+    playTokenRef.current = 0;
+    setIsPlayingAll(false);
+    setActiveIndex(-1);
+    audioService.stop();
+  };
+
+  useEffect(() => {
+    return () => {
+      playTokenRef.current = 0;
+      audioService.stop();
+    };
+  }, []);
 
   const toggleReveal = (id) => {
     setRevealedIds(prev => {
@@ -34,11 +48,29 @@ export default function ListeningView() {
   };
 
   const playEntireChapter = async () => {
+    if (exercises.length === 0) return;
+    playTokenRef.current = 0;
+    audioService.stop();
+
+    const token = Date.now();
+    playTokenRef.current = token;
+    setIsPlayingAll(true);
+
     for (let i = 0; i < exercises.length; i++) {
+      if (playTokenRef.current !== token) return;
+      setActiveIndex(i);
       const ex = exercises[i];
-      audioService.speak(ex.japanese || ex.romaji);
-      // Wait roughly based on text length
-      await new Promise(r => setTimeout(r, Math.max(2500, (ex.japanese?.length || 10) * 200)));
+      await audioService.speak(ex.japanese || ex.romaji);
+      if (playTokenRef.current !== token) return;
+
+      if (i + 1 < exercises.length) {
+        await audioService.playSilence(1.5);
+        if (playTokenRef.current !== token) return;
+      }
+    }
+
+    if (playTokenRef.current === token) {
+      stopPlayAll();
     }
   };
 
@@ -70,13 +102,23 @@ export default function ListeningView() {
             <span>{showAllText ? 'Hide All' : 'Reveal All'}</span>
           </button>
 
-          <button
-            onClick={playEntireChapter}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white text-xs font-bold shadow-md shadow-[#c53d33]/20 transition-all cursor-pointer"
-          >
-            <Play size={13} className="fill-white" />
-            <span>Play All</span>
-          </button>
+          {isPlayingAll ? (
+            <button
+              onClick={stopPlayAll}
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold border border-white/10 transition-all cursor-pointer"
+            >
+              <Square size={12} className="fill-white" />
+              <span>Stop</span>
+            </button>
+          ) : (
+            <button
+              onClick={playEntireChapter}
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white text-xs font-bold shadow-md shadow-[#c53d33]/20 transition-all cursor-pointer"
+            >
+              <Play size={13} className="fill-white" />
+              <span>Play All</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -85,7 +127,7 @@ export default function ListeningView() {
         {Array.from({ length: 24 }, (_, i) => i + 1).map(ch => (
           <button
             key={ch}
-            onClick={() => { setSelectedChapter(ch); setRevealedIds(new Set()); }}
+            onClick={() => { stopPlayAll(); setSelectedChapter(ch); setRevealedIds(new Set()); }}
             className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all border cursor-pointer ${
               selectedChapter === ch
                 ? 'bg-[#c53d33] border-[#c53d33] text-white shadow-sm'
@@ -106,10 +148,11 @@ export default function ListeningView() {
         ) : (
           exercises.map((ex, idx) => {
             const isRevealed = showAllText || revealedIds.has(ex.id);
+            const isActiveEx = activeIndex === idx;
             return (
               <div
                 key={ex.id || idx}
-                className="bento-box p-5 md:p-6 space-y-3 relative"
+                className={`bento-box p-5 md:p-6 space-y-3 relative ${isActiveEx ? 'border-[#c53d33]/60' : ''}`}
               >
                 <div className="flex items-center justify-between gap-4 border-b border-white/5 pb-2.5">
                   <div className="flex items-center gap-2.5">
