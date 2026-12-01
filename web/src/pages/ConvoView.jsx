@@ -54,17 +54,17 @@ export default function ConvoView() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 animate-fadeIn pb-12">
-      {/* Header - Modern Japanese Bento Banner */}
+      {/* Header */}
       <div className="bento-box p-6 md:p-8 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="kamon-watermark">話</div>
         <div className="space-y-2 relative z-10">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-mincho font-medium">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-medium">
             <MessageSquare size={13} />
-            <span>〔 日常会話 〕 CONVERSATIONS & ROLEPLAY</span>
+            <span>CONVERSATIONS & ROLEPLAY</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold font-mincho text-white tracking-tight">{convo?.title}</h1>
-          <p className="text-xs text-stone-300 font-jp leading-relaxed max-w-xl">
-            場面ごとの自然な日本語対話。一行ずつ再生、または役割を選択して発音練習が可能です。
+          <p className="text-xs text-stone-300 leading-relaxed max-w-xl">
+            Everyday Japanese dialogues. Play line by line, or pick a character to practice speaking in Roleplay Mode.
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export default function ConvoView() {
                 : 'bg-[#141418] border-white/5 text-stone-400 hover:text-white'
             }`}
           >
-            日本語訳: {showEnglish ? '表示' : '非表示'}
+            English: {showEnglish ? 'Shown' : 'Hidden'}
           </button>
 
           {/* Romaji Toggle */}
@@ -91,7 +91,7 @@ export default function ConvoView() {
                 : 'bg-[#141418] border-white/5 text-stone-400 hover:text-white'
             }`}
           >
-            ローマ字: {showRomaji ? '表示' : '非表示'}
+            Romaji: {showRomaji ? 'Shown' : 'Hidden'}
           </button>
 
           {isAutoPlaying ? (
@@ -100,7 +100,7 @@ export default function ConvoView() {
               className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-medium border border-white/10 transition-all cursor-pointer"
             >
               <Pause size={13} />
-              <span>停止</span>
+              <span>Stop</span>
             </button>
           ) : (
             <button
@@ -108,7 +108,7 @@ export default function ConvoView() {
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white text-xs font-bold shadow-md shadow-[#c53d33]/20 transition-all cursor-pointer"
             >
               <Play size={13} className="fill-white" />
-              <span>全対話再生</span>
+              <span>Play Dialogue</span>
             </button>
           )}
         </div>
@@ -126,7 +126,7 @@ export default function ConvoView() {
                 : 'bg-[#17171b] border-white/5 text-stone-400 hover:text-white'
             }`}
           >
-            <span className="font-mincho">第{c.videoNumber}話</span>
+            <span>Scene {c.videoNumber}</span>
           </button>
         ))}
       </div>
@@ -134,9 +134,9 @@ export default function ConvoView() {
       {/* Roleplay Character Picker */}
       {speakers.length > 0 && (
         <div className="p-3.5 rounded-xl bg-[#17171b] border border-white/5 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-stone-300 font-medium font-jp">
+          <div className="flex items-center gap-2 text-stone-300 font-medium">
             <Mic size={14} className="text-[#e57a6f]" />
-            <span>発話練習 (Roleplay Mode):</span>
+            <span>Roleplay Mode:</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -148,7 +148,7 @@ export default function ConvoView() {
                   : 'text-stone-400 border-transparent hover:text-white'
               }`}
             >
-              全員再生
+              Play All Voices
             </button>
 
             {speakers.map(spk => (
@@ -161,7 +161,7 @@ export default function ConvoView() {
                     : 'bg-[#131316] text-stone-300 border-white/5 hover:border-white/20'
                 }`}
               >
-                {spk} を担当
+                Play as {spk}
               </button>
             ))}
           </div>
@@ -185,17 +185,17 @@ export default function ConvoView() {
               } ${isUserRole ? 'border-l-2 border-l-[#c53d33]' : ''}`}
             >
               {/* Avatar */}
-              <div className="w-8 h-8 rounded-lg bg-[#222227] text-stone-200 border border-white/5 flex items-center justify-center font-mincho font-bold text-xs shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#222227] text-stone-200 border border-white/5 flex items-center justify-center font-bold text-xs shrink-0">
                 {speakerClean ? speakerClean.slice(0, 2) : <User size={14} />}
               </div>
 
               {/* Speech bubble */}
               <div className="space-y-1 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-xs text-stone-300 font-jp">{speakerClean}</span>
+                  <span className="font-bold text-xs text-stone-300">{speakerClean}</span>
                   {isUserRole && (
-                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#c53d33]/20 text-[#e57a6f] border border-[#c53d33]/30 font-jp">
-                      あなたの番 (Your Turn)
+                    <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#c53d33]/20 text-[#e57a6f] border border-[#c53d33]/30">
+                      Your Turn
                     </span>
                   )}
                 </div>

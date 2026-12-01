@@ -363,7 +363,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
         }`}
       >
         <BookOpen size={13} />
-        <span>語彙問題 (Vocab Quiz)</span>
+        <span>Vocab Quiz</span>
       </button>
       <button
         onClick={() => setActiveCategory('kanji')}
@@ -374,7 +374,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
         }`}
       >
         <span className="font-mincho">漢</span>
-        <span>漢字演習 (Kanji Drill)</span>
+        <span>Kanji Drill</span>
       </button>
       <button
         onClick={() => setActiveCategory('kana')}
@@ -385,7 +385,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
         }`}
       >
         <Grid size={13} />
-        <span>五十音演習 (Kana Drill)</span>
+        <span>Kana Drill</span>
       </button>
     </div>
   );
@@ -418,40 +418,40 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
 
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-mincho font-medium">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-medium">
             <HelpCircle size={13} />
-            <span>〔 語彙問題演習 〕 VOCABULARY PRACTICE</span>
+            <span>VOCABULARY PRACTICE</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            JLPT N5 語彙演習 (Practice Quiz)
+            JLPT N5 Vocabulary Quiz
           </h1>
-          <p className="text-stone-400 text-xs sm:text-sm max-w-lg mx-auto font-jp">
-            演習したい課を自由に選択し、出題形式・問題数を設定して実践的な4択問題を開始できます。
+          <p className="text-stone-400 text-xs sm:text-sm max-w-lg mx-auto">
+            Pick one or more lessons, choose a question style, and practice with instant feedback.
           </p>
         </div>
 
-        {/* Configuration Card - Modern Japanese Bento Template */}
+        {/* Configuration Card */}
         <div className="bento-box p-6 md:p-8 space-y-6 relative">
-          <div className="kamon-watermark">問</div>
+          <div className="kamon-watermark">ご</div>
           
           {/* Step 1: Select Scope */}
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <label className="text-xs font-medium text-stone-200 flex items-center gap-2 font-jp">
+              <label className="text-xs font-medium text-stone-200 flex items-center gap-2">
                 <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">1</span>
-                <span>出題範囲の選択 (Select Chapters)</span>
+                <span>Select Chapters</span>
               </label>
 
               {/* Status Pill */}
               <div className="flex items-center gap-2">
-                <span className={`text-[11px] px-2.5 py-0.5 rounded border transition-all font-jp ${
+                <span className={`text-[11px] px-2.5 py-0.5 rounded border transition-all ${
                   isReady 
                     ? 'bg-[#c53d33]/10 border-[#c53d33]/30 text-[#e57a6f]' 
                     : 'bg-amber-500/10 border-amber-500/20 text-amber-300'
                 }`}>
                   {isReady 
-                    ? `${selectedChapters.length}課 選択中 (${totalAvailableWords}語 出題可能)`
-                    : '最低1つの課を選択してください'}
+                    ? `${selectedChapters.length} chapters selected (${totalAvailableWords} words)`
+                    : 'Please select at least 1 chapter'}
                 </span>
               </div>
             </div>
@@ -467,7 +467,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                     : 'bg-[#131316] text-stone-400 border-white/5 hover:text-white'
                 }`}
               >
-                全24課
+                All 24 Lessons
               </button>
 
               <button
@@ -479,7 +479,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                     : 'bg-[#131316] text-stone-400 border-white/5 hover:text-white'
                 }`}
               >
-                初級1 (1–11)
+                Basic 1 (1–11)
               </button>
 
               <button
@@ -491,7 +491,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                     : 'bg-[#131316] text-stone-400 border-white/5 hover:text-white'
                 }`}
               >
-                初級2 (12–24)
+                Basic 2 (12–24)
               </button>
 
               <button
@@ -503,7 +503,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                     : 'bg-[#131316] text-stone-400 border-white/5'
                 }`}
               >
-                <span>副詞 (60語)</span>
+                <span>Adverbs (60)</span>
                 <span className="text-[10px] opacity-80">{includeAdverbs ? '✓' : ''}</span>
               </button>
 
@@ -512,7 +512,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                 onClick={clearSelection}
                 className="px-2.5 py-1 rounded-lg text-xs font-medium text-stone-500 hover:text-stone-300 transition-colors ml-auto"
               >
-                選択解除
+                Clear
               </button>
             </div>
 
@@ -533,7 +533,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold font-mincho">第{ch.id}課</span>
+                        <span className="text-xs font-bold">Ch {ch.id}</span>
                         {isSelected ? (
                           <CheckSquare size={13} className="text-[#e57a6f] shrink-0" />
                         ) : (
@@ -542,7 +542,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                       </div>
                       
                       <div className="mt-1 flex items-center justify-between text-[10px]">
-                        <span className="text-stone-400">{ch.count}語</span>
+                        <span className="text-stone-400">{ch.count} words</span>
                         <span className="text-stone-500 text-[9px]">
                           {ch.isBasic1 ? 'B1' : 'B2'}
                         </span>
@@ -556,16 +556,16 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
 
           {/* Step 2: Select Quiz Direction Mode */}
           <div className="space-y-3 pt-4 border-t border-white/5">
-            <label className="text-xs font-medium text-stone-200 flex items-center gap-2 font-jp">
+            <label className="text-xs font-medium text-stone-200 flex items-center gap-2">
               <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">2</span>
-              <span>出題形式の選択 (Question Mode)</span>
+              <span>Question Mode</span>
             </label>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {[
-                { id: 'jp_to_en', label: '日本語 ➔ 英語', desc: '日本語（漢字/仮名）を読み、正しい英語の意味を選択。' },
-                { id: 'en_to_jp', label: '英語 ➔ 日本語', desc: '英語の意味から正しい日本語単語を選択。' },
-                { id: 'audio', label: '🎧 音声聴解', desc: 'ネイティブ音声を聴き、正しい意味を選択。' }
+                { id: 'jp_to_en', label: 'Japanese ➔ English', desc: 'Read a Japanese word and choose the English meaning.' },
+                { id: 'en_to_jp', label: 'English ➔ Japanese', desc: 'Read the English meaning and choose the Japanese word.' },
+                { id: 'audio', label: 'Audio Listening', desc: 'Listen to native pronunciation and select the meaning.' }
               ].map(m => (
                 <button
                   key={m.id}
@@ -578,7 +578,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                   }`}
                 >
                   <div className={`font-bold text-xs ${selectedMode === m.id ? 'text-[#e57a6f]' : 'text-stone-200'}`}>{m.label}</div>
-                  <p className="text-[11px] text-stone-400 mt-1 leading-relaxed font-jp">{m.desc}</p>
+                  <p className="text-[11px] text-stone-400 mt-1 leading-relaxed">{m.desc}</p>
                 </button>
               ))}
             </div>
@@ -586,9 +586,9 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
 
           {/* Step 3: Question Count */}
           <div className="space-y-3 pt-4 border-t border-white/5">
-            <label className="text-xs font-medium text-stone-200 flex items-center gap-2 font-jp">
+            <label className="text-xs font-medium text-stone-200 flex items-center gap-2">
               <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">3</span>
-              <span>出題数 (Question Count)</span>
+              <span>Question Count</span>
             </label>
 
             <div className="flex flex-wrap gap-2">
@@ -603,7 +603,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                       : 'bg-[#131316] border-white/5 text-stone-400 hover:text-white'
                   }`}
                 >
-                  {c}問
+                  {c} Questions
                 </button>
               ))}
 
@@ -617,7 +617,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                       : 'bg-[#131316] border-white/5 text-stone-400 hover:text-white'
                   }`}
                 >
-                  全問 ({totalAvailableWords}語)
+                  All ({totalAvailableWords})
                 </button>
               )}
             </div>
@@ -637,8 +637,8 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
               <Play size={15} className={isReady ? 'fill-white' : 'fill-stone-500'} />
               <span>
                 {isReady 
-                  ? `演習開始 (${selectedChapters.length}課 • ${questionCount === 'all' ? totalAvailableWords : Math.min(questionCount, totalAvailableWords)}問)`
-                  : '課を選択して演習を開始'}
+                  ? `Start Quiz (${selectedChapters.length} chapters • ${questionCount === 'all' ? totalAvailableWords : Math.min(questionCount, totalAvailableWords)} questions)`
+                  : 'Select chapters to start'}
               </span>
             </button>
           </div>
@@ -655,9 +655,9 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
     return (
       <div className="max-w-3xl mx-auto space-y-6 animate-fadeIn pb-12">
         {/* Top Info Bar */}
-        <div className="flex items-center justify-between text-xs text-stone-400 px-1 font-jp">
+        <div className="flex items-center justify-between text-xs text-stone-400 px-1">
           <div className="flex items-center gap-3">
-            <span className="px-2 py-0.5 rounded border border-[#c53d33]/30 bg-[#c53d33]/10 text-[#e57a6f] truncate max-w-[200px] sm:max-w-xs font-mincho">
+            <span className="px-2 py-0.5 rounded border border-[#c53d33]/30 bg-[#c53d33]/10 text-[#e57a6f] truncate max-w-[200px] sm:max-w-xs font-medium">
               {scopeSummaryText}
             </span>
             <span className="flex items-center gap-1 text-stone-400">
@@ -668,17 +668,17 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
 
           <div className="flex items-center gap-1.5">
             {currentQ.vocabItem?.chapterOrigin && (
-              <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-stone-400 border border-white/5 font-jp">
+              <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-stone-400 border border-white/5">
                 {currentQ.vocabItem.chapterOrigin}
               </span>
             )}
-            <span className="text-white font-medium">第 {currentIndex + 1} 問</span>
+            <span className="text-white font-medium">Question {currentIndex + 1}</span>
             <span>/</span>
             <span>{questions.length}</span>
           </div>
         </div>
 
-        {/* Progress Bar (Thin Vermilion Line) */}
+        {/* Progress Bar */}
         <div className="w-full h-1 rounded-full bg-[#17171b] overflow-hidden">
           <div 
             className="h-full bg-[#c53d33] transition-all duration-300"
@@ -686,15 +686,15 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
           ></div>
         </div>
 
-        {/* Prompt Card - Modern Japanese Bento Template */}
+        {/* Prompt Card */}
         <div className="bento-box p-8 md:p-12 text-center space-y-3 relative overflow-hidden">
-          <div className="kamon-watermark">問</div>
-          <div className="text-[11px] font-mincho text-[#e57a6f]">
+          <div className="kamon-watermark">ご</div>
+          <div className="text-xs font-medium text-[#e57a6f]">
             {selectedMode === 'jp_to_en' 
-              ? '〔 意味の選択 〕 正しい英語の意味を選んでください' 
+              ? 'Choose the correct English meaning' 
               : selectedMode === 'en_to_jp' 
-              ? '〔 単語の選択 〕 正しい日本語の単語を選んでください' 
-              : '〔 聴解 〕 音声を聴き、正しい意味を選んでください'}
+              ? 'Choose the matching Japanese word' 
+              : 'Listen and choose the English meaning'}
           </div>
 
           {/* Large Prompt Text */}
@@ -702,7 +702,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
             {selectedMode === 'audio' ? (
               <div className="space-y-3">
                 <AudioButton text={currentQ.prompt} size="lg" className="mx-auto" />
-                <div className="text-stone-400 text-xs font-jp">スピーカーをクリックして音声を再生</div>
+                <div className="text-stone-400 text-xs">Click speaker to play audio</div>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-1">
@@ -729,7 +729,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
         {/* Multiple Choice Options (4 Buttons) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {currentQ.options.map((option, idx) => {
-            const letter = ['ア', 'イ', 'ウ', 'エ'][idx];
+            const letter = ['A', 'B', 'C', 'D'][idx];
             let stateClass = '';
 
             if (isAnswered) {
@@ -761,14 +761,14 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
           })}
         </div>
 
-        {/* Next Action Button (appears after answering) */}
+        {/* Next Action Button */}
         {isAnswered && (
           <div className="pt-2 animate-fadeIn">
             <button
               onClick={handleNext}
               className="w-full py-3.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-sm"
             >
-              <span>{currentIndex + 1 === questions.length ? '採点結果を表示 (Results)' : '次の問題へ (Next Question)'}</span>
+              <span>{currentIndex + 1 === questions.length ? 'View Results' : 'Next Question'}</span>
               <ArrowRight size={16} />
               <span className="text-xs opacity-75 font-normal ml-2 font-mono">(Enter ↵)</span>
             </button>
@@ -785,11 +785,11 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
     const percent = Math.round((score / total) * 100);
     const mistakes = userAnswers.filter(a => !a.isCorrect);
 
-    let grade = { label: '復習をおすすめします', jp: '要復習', color: 'text-stone-300', badge: 'border-white/10 bg-white/5' };
+    let grade = { label: 'Keep practicing & reviewing!', badgeText: 'REVIEW', color: 'text-stone-300', badge: 'border-white/10 bg-white/5' };
     if (percent >= 90) {
-      grade = { label: '大変優秀です！合格レベル', jp: '合 格', color: 'text-emerald-400', badge: 'border-emerald-500/40 bg-emerald-950/20' };
+      grade = { label: 'Excellent! Ready for JLPT N5', badgeText: 'PASSED', color: 'text-emerald-400', badge: 'border-emerald-500/40 bg-emerald-950/20' };
     } else if (percent >= 70) {
-      grade = { label: '合格基準を達成しました', jp: '合 格', color: 'text-[#e57a6f]', badge: 'border-[#c53d33]/40 bg-[#c53d33]/10' };
+      grade = { label: 'Great job! Passing score achieved', badgeText: 'PASSED', color: 'text-[#e57a6f]', badge: 'border-[#c53d33]/40 bg-[#c53d33]/10' };
     }
 
     const filteredReviews = reviewFilter === 'mistakes' ? mistakes : userAnswers;
@@ -798,25 +798,26 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
       <div className="max-w-3xl mx-auto space-y-6 animate-fadeIn pb-12">
         {/* Score Summary Card */}
         <div className="p-8 md:p-10 rounded-2xl bg-[#17171b] border border-white/5 text-center space-y-5">
-          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded border text-xs font-mincho ${grade.badge} ${grade.color}`}>
-            <span>〔 {grade.jp} 〕</span>
+          <div className={`inline-flex items-center gap-2 px-3 py-1 rounded border text-xs font-medium ${grade.badge} ${grade.color}`}>
+            <span className="font-bold">{grade.badgeText}</span>
+            <span>•</span>
             <span>{grade.label}</span>
           </div>
 
-          <h2 className="text-2xl font-bold text-white tracking-tight">演習終了 (Quiz Completed)</h2>
+          <h2 className="text-2xl font-bold text-white tracking-tight">Quiz Completed</h2>
 
           {/* Big Score Display */}
           <div className="flex items-center justify-center">
             <div className="w-32 h-32 rounded-full bg-[#131316] border border-white/10 flex flex-col items-center justify-center shadow-inner">
               <span className="text-3xl font-bold text-white font-mincho">{percent}%</span>
-              <span className="text-xs text-stone-400 font-jp mt-0.5">{score} / {total} 問 正解</span>
+              <span className="text-xs text-stone-400 mt-0.5">{score} / {total} Correct</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-stone-400 font-jp">
-            <div>範囲: <strong className="text-white font-medium">{scopeSummaryText}</strong></div>
-            <div>所要時間: <strong className="text-white font-medium">{formatTime(elapsedSeconds)}</strong></div>
-            <div>正答率: <strong className={`font-medium ${grade.color}`}>{percent}%</strong></div>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-stone-400">
+            <div>Scope: <strong className="text-white font-medium">{scopeSummaryText}</strong></div>
+            <div>Time: <strong className="text-white font-medium">{formatTime(elapsedSeconds)}</strong></div>
+            <div>Accuracy: <strong className={`font-medium ${grade.color}`}>{percent}%</strong></div>
           </div>
 
           {/* Action CTAs */}
@@ -827,7 +828,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                 className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#222227] hover:bg-[#2a2a32] text-stone-200 border border-white/10 font-medium text-xs transition-all"
               >
                 <RotateCcw size={14} />
-                <span>間違えた{mistakes.length}語を再演習</span>
+                <span>Retry {mistakes.length} Mistakes</span>
               </button>
             )}
 
@@ -836,7 +837,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white font-medium text-xs shadow-sm transition-all"
             >
               <RotateCcw size={14} />
-              <span>もう一度挑戦</span>
+              <span>Try Again</span>
             </button>
 
             <button
@@ -844,7 +845,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1c1c20] hover:bg-[#26262c] text-stone-300 border border-white/5 font-medium text-xs transition-all"
             >
               <Sliders size={14} />
-              <span>設定を変更</span>
+              <span>Change Settings</span>
             </button>
           </div>
         </div>
@@ -852,23 +853,23 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
         {/* Detailed Review Section */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-white text-base flex items-center gap-2 font-jp">
-              <span>解答詳細 (Question Review)</span>
+            <h3 className="font-bold text-white text-base flex items-center gap-2">
+              <span>Question Review</span>
               <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-stone-400">
-                {userAnswers.length}問
+                {userAnswers.length}
               </span>
             </h3>
 
             {/* Filter Toggle */}
             {mistakes.length > 0 && (
-              <div className="flex items-center gap-1 bg-[#17171b] p-1 rounded-lg border border-white/5 text-xs font-jp">
+              <div className="flex items-center gap-1 bg-[#17171b] p-1 rounded-lg border border-white/5 text-xs">
                 <button
                   onClick={() => setReviewFilter('all')}
                   className={`px-2.5 py-1 rounded font-medium transition-all ${
                     reviewFilter === 'all' ? 'bg-[#222227] text-white' : 'text-stone-400 hover:text-white'
                   }`}
                 >
-                  全問 ({userAnswers.length})
+                  All ({userAnswers.length})
                 </button>
                 <button
                   onClick={() => setReviewFilter('mistakes')}
@@ -876,7 +877,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                     reviewFilter === 'mistakes' ? 'bg-[#c53d33]/20 text-[#e57a6f]' : 'text-stone-400 hover:text-white'
                   }`}
                 >
-                  誤答のみ ({mistakes.length})
+                  Mistakes ({mistakes.length})
                 </button>
               </div>
             )}
@@ -903,7 +904,7 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-white font-mincho text-base">{item.question.prompt}</span>
                       {item.question.vocabItem?.chapterOrigin && (
-                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-white/5 text-stone-400 font-jp">
+                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-white/5 text-stone-400">
                           {item.question.vocabItem.chapterOrigin}
                         </span>
                       )}
@@ -911,12 +912,12 @@ export default function VocabQuiz({ initialConfig = null, onSelectChapter }) {
                         <span className="text-xs text-stone-400 font-sans">({item.question.vocabItem.romaji})</span>
                       )}
                     </div>
-                    <div className="text-xs mt-0.5 font-jp">
-                      <span className="text-stone-400">正解: </span>
+                    <div className="text-xs mt-0.5">
+                      <span className="text-stone-400">Correct: </span>
                       <span className="text-stone-200 font-medium">{item.question.correctAnswer}</span>
                       {!item.isCorrect && (
                         <span className="ml-3 text-[#e57a6f] line-through opacity-80">
-                          選択: {item.selectedAnswer}
+                          Selected: {item.selectedAnswer}
                         </span>
                       )}
                     </div>

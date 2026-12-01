@@ -200,23 +200,22 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
       <div className="flex items-center justify-between pb-3 border-b border-white/5">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-[#c53d33]/15 text-[#e57a6f] border border-[#c53d33]/30 flex items-center justify-center font-bold">
-            <span className="font-mincho">仮</span>
+            <span className="font-mincho">あ</span>
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mincho text-[#e57a6f]">〔 五十音演習 〕</span>
               <h2 className="text-lg font-bold text-white tracking-tight">Kana Practice Drill</h2>
             </div>
-            <p className="text-xs text-stone-400 font-jp">平仮名・片仮名の文字認識と音声リスニング演習</p>
+            <p className="text-xs text-stone-400">Practice reading and listening to Hiragana and Katakana</p>
           </div>
         </div>
 
         {onBackToSoundboard && (
           <button
             onClick={onBackToSoundboard}
-            className="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#17171b] hover:bg-[#202026] text-stone-300 border border-white/5 transition-colors font-jp"
+            className="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#17171b] hover:bg-[#202026] text-stone-300 border border-white/5 transition-colors"
           >
-            ← 五十音図へ戻る
+            ← Back to Soundboard
           </button>
         )}
       </div>
@@ -225,27 +224,27 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
       {quizState === 'setup' && (
         <div className="p-6 md:p-8 rounded-2xl bg-[#17171b] border border-white/5 space-y-6">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-mincho font-medium">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-medium">
               <Sliders size={12} />
-              <span>演習設定 (KANA CONFIGURATION)</span>
+              <span>QUIZ CONFIGURATION</span>
             </div>
-            <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight">平仮名・片仮名 演習設定</h1>
-            <p className="text-xs text-stone-400 font-jp">
-              対象とする文字種、音の分類、出題形式を選択して演習を開始できます。
+            <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight">Hiragana & Katakana Setup</h1>
+            <p className="text-xs text-stone-400">
+              Select the alphabet, character group, and question mode to start practicing.
             </p>
           </div>
 
           {/* Script Selection */}
           <div className="space-y-3">
-            <label className="text-xs font-medium text-stone-300 flex items-center gap-2 font-jp">
+            <label className="text-xs font-medium text-stone-300 flex items-center gap-2">
               <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">1</span>
-              <span>対象文字 (Target Script):</span>
+              <span>Target Script:</span>
             </label>
             <div className="grid grid-cols-3 gap-2.5">
               {[
-                { id: 'hiragana', title: '平仮名 (Hiragana)', sub: 'あいうえお', count: n5Data.hiragana.length },
-                { id: 'katakana', title: '片仮名 (Katakana)', sub: 'アイウエオ', count: n5Data.katakana.length },
-                { id: 'mixed', title: '混合 (Both)', sub: '平仮名 & 片仮名', count: n5Data.hiragana.length + n5Data.katakana.length }
+                { id: 'hiragana', title: 'Hiragana (ひらがな)', sub: 'あいうえお', count: n5Data.hiragana.length },
+                { id: 'katakana', title: 'Katakana (カタカナ)', sub: 'アイウエオ', count: n5Data.katakana.length },
+                { id: 'mixed', title: 'Mixed (Both)', sub: 'Hiragana & Katakana', count: n5Data.hiragana.length + n5Data.katakana.length }
               ].map((s) => {
                 const isSelected = selectedScript === s.id;
                 return (
@@ -260,9 +259,9 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <div className="text-xs font-bold font-mincho">{s.title}</div>
+                      <div className="text-xs font-bold">{s.title}</div>
                       <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-white/5 text-stone-400">
-                        {s.count}字
+                        {s.count}
                       </span>
                     </div>
                     <div className="text-[11px] text-stone-400 mt-1 font-mincho">{s.sub}</div>
@@ -274,16 +273,16 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
 
           {/* Group / Category Filter */}
           <div className="space-y-3 pt-3 border-t border-white/5">
-            <label className="text-xs font-medium text-stone-300 flex items-center gap-2 font-jp">
+            <label className="text-xs font-medium text-stone-300 flex items-center gap-2">
               <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">2</span>
-              <span>音の分類 (Category):</span>
+              <span>Character Group:</span>
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
-                { id: 'all', label: 'すべての音', desc: '全音セット' },
-                { id: 'basic', label: '基本音 (46音)', desc: '清音 (あ〜ん)' },
-                { id: 'dakuten', label: '濁音・半濁音', desc: 'が〜ぽ' },
-                { id: 'yoon', label: '拗音 (33音)', desc: 'きゃ〜ぴょ' }
+                { id: 'all', label: 'All Sounds', desc: 'Complete set' },
+                { id: 'basic', label: 'Basic (46)', desc: 'a to n' },
+                { id: 'dakuten', label: 'Dakuten / Maru', desc: 'ga to po' },
+                { id: 'yoon', label: 'Combo Sounds (33)', desc: 'kya to pyo' }
               ].map((g) => {
                 const isSelected = selectedGroup === g.id;
                 return (
@@ -297,8 +296,8 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
                         : 'bg-[#131316] border-white/5 text-stone-300 hover:border-white/15'
                     }`}
                   >
-                    <div className="text-xs font-bold font-jp">{g.label}</div>
-                    <div className="text-[10px] text-stone-400 mt-0.5 font-jp">{g.desc}</div>
+                    <div className="text-xs font-bold">{g.label}</div>
+                    <div className="text-[10px] text-stone-400 mt-0.5">{g.desc}</div>
                   </button>
                 );
               })}
@@ -307,15 +306,15 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
 
           {/* Mode Selector */}
           <div className="space-y-3 pt-3 border-t border-white/5">
-            <label className="text-xs font-medium text-stone-300 flex items-center gap-2 font-jp">
+            <label className="text-xs font-medium text-stone-300 flex items-center gap-2">
               <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">3</span>
-              <span>出題形式 (Mode):</span>
+              <span>Question Mode:</span>
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {[
-                { id: 'kana_to_romaji', label: '仮名 ➔ ローマ字', desc: '文字を見て正しい発音・表記を選択' },
-                { id: 'romaji_to_kana', label: 'ローマ字 ➔ 仮名', desc: 'ローマ字を見て該当する仮名を選択' },
-                { id: 'audio', label: '🎧 音声聴解', desc: '音声を聴き、正しい仮名を選択' }
+                { id: 'kana_to_romaji', label: 'Kana ➔ Romaji', desc: 'See a character and pick its Romaji sound' },
+                { id: 'romaji_to_kana', label: 'Romaji ➔ Kana', desc: 'See Romaji and choose the matching Kana' },
+                { id: 'audio', label: 'Audio Listening', desc: 'Hear the sound and pick the matching Kana' }
               ].map((m) => {
                 const isSelected = selectedMode === m.id;
                 return (
@@ -330,7 +329,7 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
                     }`}
                   >
                     <div className={`text-xs font-bold ${isSelected ? 'text-[#e57a6f]' : 'text-stone-200'}`}>{m.label}</div>
-                    <div className="text-[10px] text-stone-400 mt-0.5 leading-snug font-jp">{m.desc}</div>
+                    <div className="text-[10px] text-stone-400 mt-0.5 leading-snug">{m.desc}</div>
                   </button>
                 );
               })}
@@ -339,9 +338,9 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
 
           {/* Question Count */}
           <div className="space-y-3 pt-3 border-t border-white/5">
-            <label className="text-xs font-medium text-stone-300 flex items-center gap-2 font-jp">
+            <label className="text-xs font-medium text-stone-300 flex items-center gap-2">
               <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">4</span>
-              <span>出題数:</span>
+              <span>Question Count:</span>
             </label>
             <div className="flex flex-wrap gap-2">
               {[10, 15, 25, 46, 'all'].map((cnt) => (
@@ -355,7 +354,7 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
                       : 'bg-[#131316] border-white/5 text-stone-300 hover:text-white'
                   }`}
                 >
-                  {cnt === 'all' ? '全問' : `${cnt}問`}
+                  {cnt === 'all' ? 'All' : `${cnt} Questions`}
                 </button>
               ))}
             </div>
@@ -367,7 +366,7 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
             className="w-full py-3.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-sm"
           >
             <Play size={15} className="fill-white" />
-            <span>五十音演習開始</span>
+            <span>Start Kana Quiz</span>
           </button>
         </div>
       )}
@@ -376,13 +375,13 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
       {quizState === 'active' && currentQ && (
         <div className="space-y-6 pb-12">
           {/* Header */}
-          <div className="p-3.5 rounded-xl bg-[#17171b] border border-white/5 flex items-center justify-between text-xs font-jp">
+          <div className="p-3.5 rounded-xl bg-[#17171b] border border-white/5 flex items-center justify-between text-xs">
             <div className="flex items-center gap-3">
               <span className="font-bold text-white">
-                第 {currentIndex + 1} / {questions.length} 問
+                Question {currentIndex + 1} / {questions.length}
               </span>
               <span className="text-stone-500">•</span>
-              <span className="text-[#e57a6f] uppercase font-mincho">
+              <span className="text-[#e57a6f] uppercase font-medium">
                 {selectedScript} ({selectedGroup})
               </span>
             </div>
@@ -394,7 +393,7 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
               </div>
               <div className="flex items-center gap-1.5 font-medium text-emerald-400">
                 <Check size={13} />
-                <span>{correctCount}正解</span>
+                <span>{correctCount} Correct</span>
               </div>
             </div>
           </div>
@@ -409,8 +408,8 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
 
           {/* Question Card */}
           <div className="p-8 md:p-12 rounded-2xl bg-[#17171b] border border-white/5 text-center space-y-3">
-            <div className="text-[11px] font-mincho text-[#e57a6f]">
-              〔 {currentQ.subPrompt} 〕
+            <div className="text-xs font-medium text-[#e57a6f]">
+              {currentQ.subPrompt}
             </div>
 
             {/* Prompt */}
@@ -424,7 +423,7 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
 
             {/* Pronunciation Button */}
             <div className="flex items-center justify-center gap-2 pt-1">
-              <AudioButton text={currentQ.audioText} label="音声を聴く" size="md" />
+              <AudioButton text={currentQ.audioText} label="Listen" size="md" />
             </div>
           </div>
 
@@ -459,8 +458,8 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
                   }`}>
                     {option}
                   </div>
-                  <div className="text-[10px] text-stone-500 mt-1 uppercase font-mincho">
-                    選択肢 {['ア', 'イ', 'ウ', 'エ'][idx]}
+                  <div className="text-[10px] text-stone-500 mt-1 uppercase font-mono">
+                    Option {['A', 'B', 'C', 'D'][idx]}
                   </div>
                 </button>
               );
@@ -474,7 +473,7 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
                 onClick={handleNext}
                 className="w-full py-3.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-sm"
               >
-                <span>{currentIndex + 1 < questions.length ? '次の文字へ' : '採点結果を表示'}</span>
+                <span>{currentIndex + 1 < questions.length ? 'Next Question' : 'View Results'}</span>
                 <ArrowRight size={15} />
               </button>
             </div>
@@ -488,12 +487,12 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
           {/* Header */}
           <div className="text-center space-y-2">
             <div className="w-14 h-14 rounded-full bg-[#131316] text-[#e57a6f] border border-white/10 flex items-center justify-center mx-auto">
-              <span className="font-mincho text-2xl font-bold">印</span>
+              <span className="font-mincho text-2xl font-bold">あ</span>
             </div>
 
-            <h1 className="text-2xl font-bold text-white tracking-tight font-jp">五十音演習終了 (Complete)</h1>
-            <p className="text-xs text-stone-400 font-jp">
-              {selectedScript.toUpperCase()} ({selectedGroup}) • {questions.length}問 演習完了
+            <h1 className="text-2xl font-bold text-white tracking-tight">Kana Quiz Complete</h1>
+            <p className="text-xs text-stone-400">
+              {selectedScript.toUpperCase()} ({selectedGroup}) • {questions.length} Questions
             </p>
           </div>
 
@@ -503,21 +502,21 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
               <div className="text-2xl font-bold text-white font-mincho">
                 {Math.round((correctCount / questions.length) * 100)}%
               </div>
-              <div className="text-[11px] text-stone-400 mt-0.5 font-jp">正答率</div>
+              <div className="text-[11px] text-stone-400 mt-0.5">Accuracy</div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#131316] border border-white/5">
               <div className="text-2xl font-bold text-emerald-400 font-mincho">
                 {correctCount} / {questions.length}
               </div>
-              <div className="text-[11px] text-stone-400 mt-0.5 font-jp">正解数</div>
+              <div className="text-[11px] text-stone-400 mt-0.5">Score</div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#131316] border border-white/5">
               <div className="text-2xl font-bold text-stone-300 font-mono">
                 {Math.floor(elapsedSeconds / 60)}:{(elapsedSeconds % 60).toString().padStart(2, '0')}
               </div>
-              <div className="text-[11px] text-stone-400 mt-0.5 font-jp">所要時間</div>
+              <div className="text-[11px] text-stone-400 mt-0.5">Time</div>
             </div>
           </div>
 
@@ -528,7 +527,7 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
               className="flex-1 py-2.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white font-medium text-xs flex items-center justify-center gap-2 transition-colors shadow-sm"
             >
               <RotateCcw size={14} />
-              <span>もう一度演習</span>
+              <span>Try Again</span>
             </button>
 
             {mistakes.length > 0 && (
@@ -537,36 +536,36 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
                 className="flex-1 py-2.5 rounded-xl bg-[#222227] hover:bg-[#2a2a32] text-stone-200 border border-white/10 font-medium text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 <X size={14} />
-                <span>誤答の{mistakes.length}文字を再挑戦</span>
+                <span>Retry {mistakes.length} Mistakes</span>
               </button>
             )}
 
             <button
               onClick={() => setQuizState('setup')}
-              className="px-4 py-2.5 rounded-xl bg-[#131316] hover:bg-[#1a1a20] text-stone-400 hover:text-white font-medium text-xs border border-white/5 transition-colors font-jp"
+              className="px-4 py-2.5 rounded-xl bg-[#131316] hover:bg-[#1a1a20] text-stone-400 hover:text-white font-medium text-xs border border-white/5 transition-colors"
             >
-              設定変更
+              Settings
             </button>
           </div>
 
           {/* Mistakes Review */}
           <div className="space-y-3 pt-4 border-t border-white/5 text-left">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2 font-jp">
-                <span>解答一覧 (Character Review)</span>
-                <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-stone-400 font-jp">
-                  {userAnswers.length}問
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <span>Character Review</span>
+                <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-stone-400">
+                  {userAnswers.length}
                 </span>
               </h3>
 
-              <div className="flex items-center gap-1 bg-[#131316] p-1 rounded-lg border border-white/5 text-xs font-jp">
+              <div className="flex items-center gap-1 bg-[#131316] p-1 rounded-lg border border-white/5 text-xs">
                 <button
                   onClick={() => setReviewFilter('all')}
                   className={`px-2.5 py-1 rounded font-medium transition-all ${
                     reviewFilter === 'all' ? 'bg-[#222227] text-white' : 'text-stone-400 hover:text-white'
                   }`}
                 >
-                  全問 ({userAnswers.length})
+                  All ({userAnswers.length})
                 </button>
                 <button
                   onClick={() => setReviewFilter('mistakes')}
@@ -574,7 +573,7 @@ export default function KanaQuiz({ initialScript = 'hiragana', onBackToSoundboar
                     reviewFilter === 'mistakes' ? 'bg-[#c53d33]/20 text-[#e57a6f]' : 'text-stone-400 hover:text-white'
                   }`}
                 >
-                  誤答のみ ({mistakes.length})
+                  Mistakes ({mistakes.length})
                 </button>
               </div>
             </div>

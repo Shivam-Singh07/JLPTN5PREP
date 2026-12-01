@@ -265,19 +265,18 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mincho text-[#e57a6f]">〔 漢字演習 〕</span>
               <h2 className="text-lg font-bold text-white tracking-tight">Kanji Practice Drill</h2>
             </div>
-            <p className="text-xs text-stone-400 font-jp">全110字のN5漢字を課別または総合問題で反復練習</p>
+            <p className="text-xs text-stone-400">Practice all 110 JLPT N5 Kanji by lesson or mixed review</p>
           </div>
         </div>
 
         {onBackToExplorer && (
           <button
             onClick={onBackToExplorer}
-            className="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#17171b] hover:bg-[#202026] text-stone-300 border border-white/5 transition-colors font-jp"
+            className="text-xs font-medium px-3 py-1.5 rounded-lg bg-[#17171b] hover:bg-[#202026] text-stone-300 border border-white/5 transition-colors"
           >
-            ← 漢字一覧へ戻る
+            ← Back to Kanji List
           </button>
         )}
       </div>
@@ -286,33 +285,33 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
       {quizState === 'setup' && (
         <div className="p-6 md:p-8 rounded-2xl bg-[#17171b] border border-white/5 space-y-6">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-mincho font-medium">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-medium">
               <Sliders size={12} />
-              <span>演習設定 (DRILL CONFIGURATION)</span>
+              <span>DRILL CONFIGURATION</span>
             </div>
-            <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight">出題範囲と形式を選択</h1>
-            <p className="text-xs text-stone-400 font-jp">
-              特定の課を組み合わせて演習するか、全110字の総合問題に挑戦できます。
+            <h1 className="text-xl md:text-2xl font-bold text-white tracking-tight">Select Lessons & Quiz Mode</h1>
+            <p className="text-xs text-stone-400">
+              Combine specific lessons or challenge yourself with all 110 beginner Kanji.
             </p>
           </div>
 
           {/* Scope Selector */}
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <label className="text-xs font-medium text-stone-300 flex items-center gap-2 font-jp">
+              <label className="text-xs font-medium text-stone-300 flex items-center gap-2">
                 <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">1</span>
-                <span>出題課の選択 (Select Chapters):</span>
+                <span>Select Chapters:</span>
               </label>
 
               {/* Status pill */}
-              <span className={`text-[11px] px-2.5 py-0.5 rounded border transition-all font-jp ${
+              <span className={`text-[11px] px-2.5 py-0.5 rounded border transition-all ${
                 isReady 
                   ? 'bg-[#c53d33]/10 border-[#c53d33]/30 text-[#e57a6f]' 
                   : 'bg-amber-500/10 border-amber-500/20 text-amber-300'
               }`}>
                 {isReady 
-                  ? `${selectedChapters.length}課 選択中 (${totalAvailableKanji}字)` 
-                  : '最低1つの課を選択してください'}
+                  ? `${selectedChapters.length} lessons selected (${totalAvailableKanji} Kanji)` 
+                  : 'Please select at least 1 lesson'}
               </span>
             </div>
 
@@ -327,7 +326,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                     : 'bg-[#131316] text-stone-400 border-white/5 hover:text-white'
                 }`}
               >
-                全10課 (110字)
+                All 10 Lessons (110)
               </button>
 
               <button
@@ -335,7 +334,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                 onClick={selectBasics}
                 className="px-3 py-1 rounded-lg text-xs font-medium bg-[#131316] text-stone-400 border border-white/5 hover:text-white"
               >
-                第1–4課: 数・時・自然
+                Ch 1–4: Numbers, Time & Nature
               </button>
 
               <button
@@ -343,7 +342,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                 onClick={selectActions}
                 className="px-3 py-1 rounded-lg text-xs font-medium bg-[#131316] text-stone-400 border border-white/5 hover:text-white"
               >
-                第5–7課: 行動・生活
+                Ch 5–7: Actions & Daily Life
               </button>
 
               <button
@@ -351,7 +350,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                 onClick={clearSelection}
                 className="px-2.5 py-1 rounded-lg text-xs font-medium text-stone-500 hover:text-stone-300 ml-auto"
               >
-                選択解除
+                Clear
               </button>
             </div>
 
@@ -379,17 +378,17 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                         )}
                       </div>
                       <div className="space-y-0.5">
-                        <div className="text-xs font-bold text-white font-mincho">
-                          第{ch.id}課: {ch.title}
+                        <div className="text-xs font-bold text-white">
+                          Lesson {ch.id}: {ch.title}
                         </div>
-                        <div className="text-[10px] text-stone-400 truncate max-w-[200px] font-jp">
+                        <div className="text-[10px] text-stone-400 truncate max-w-[200px]">
                           {ch.description}
                         </div>
                       </div>
                     </div>
 
-                    <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-white/5 text-stone-300 shrink-0 font-jp">
-                      {ch.count}字
+                    <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-white/5 text-stone-300 shrink-0">
+                      {ch.count} kanji
                     </span>
                   </button>
                 );
@@ -399,16 +398,16 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
 
           {/* Mode Selector */}
           <div className="space-y-3 pt-3 border-t border-white/5">
-            <label className="text-xs font-medium text-stone-300 flex items-center gap-2 font-jp">
+            <label className="text-xs font-medium text-stone-300 flex items-center gap-2">
               <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">2</span>
-              <span>出題形式 (Practice Mode):</span>
+              <span>Practice Mode:</span>
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
-                { id: 'kanji_to_meaning', label: '漢字 ➔ 意味', desc: '漢字を見て英語の意味を選択' },
-                { id: 'meaning_to_kanji', label: '意味 ➔ 漢字', desc: '英語の意味から正しい漢字を選択' },
-                { id: 'reading', label: '漢字 ➔ 読み', desc: '音読み・訓読みの読み分け演習' },
-                { id: 'audio', label: '🎧 音声聴解', desc: '音声を聴き、該当する漢字を選択' }
+                { id: 'kanji_to_meaning', label: 'Kanji ➔ Meaning', desc: 'See a Kanji and choose its English meaning' },
+                { id: 'meaning_to_kanji', label: 'Meaning ➔ Kanji', desc: 'Read the meaning and pick the right Kanji' },
+                { id: 'reading', label: 'Kanji ➔ Reading', desc: "Practice On'yomi & Kun'yomi readings" },
+                { id: 'audio', label: 'Audio Listening', desc: 'Listen to pronunciation and pick the Kanji' }
               ].map((m) => {
                 const isSelected = selectedMode === m.id;
                 return (
@@ -423,7 +422,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                     }`}
                   >
                     <div className={`text-xs font-bold ${isSelected ? 'text-[#e57a6f]' : 'text-stone-200'}`}>{m.label}</div>
-                    <div className="text-[10px] text-stone-400 mt-0.5 leading-snug font-jp">{m.desc}</div>
+                    <div className="text-[10px] text-stone-400 mt-0.5 leading-snug">{m.desc}</div>
                   </button>
                 );
               })}
@@ -432,9 +431,9 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
 
           {/* Question Count */}
           <div className="space-y-3 pt-3 border-t border-white/5">
-            <label className="text-xs font-medium text-stone-300 flex items-center gap-2 font-jp">
+            <label className="text-xs font-medium text-stone-300 flex items-center gap-2">
               <span className="w-5 h-5 rounded bg-[#c53d33] text-white flex items-center justify-center text-[11px] font-bold">3</span>
-              <span>出題数:</span>
+              <span>Question Count:</span>
             </label>
             <div className="flex flex-wrap gap-2">
               {[5, 10, 15, 20].map((cnt) => (
@@ -448,7 +447,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                       : 'bg-[#131316] border-white/5 text-stone-300 hover:text-white'
                   }`}
                 >
-                  {cnt}問
+                  {cnt} Questions
                 </button>
               ))}
               {totalAvailableKanji > 0 && (
@@ -461,7 +460,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                       : 'bg-[#131316] border-white/5 text-stone-300 hover:text-white'
                   }`}
                 >
-                  全問 ({totalAvailableKanji}字)
+                  All ({totalAvailableKanji})
                 </button>
               )}
             </div>
@@ -480,8 +479,8 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
             <Play size={15} className={isReady ? 'fill-white' : 'fill-stone-500'} />
             <span>
               {isReady 
-                ? `漢字演習開始 (${selectedChapters.length}課 • ${questionCount === 'all' ? totalAvailableKanji : Math.min(questionCount, totalAvailableKanji)}問)`
-                : '課を選択して演習を開始'}
+                ? `Start Kanji Quiz (${selectedChapters.length} lessons • ${questionCount === 'all' ? totalAvailableKanji : Math.min(questionCount, totalAvailableKanji)} questions)`
+                : 'Select lessons to start'}
             </span>
           </button>
         </div>
@@ -491,13 +490,13 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
       {quizState === 'active' && currentQ && (
         <div className="space-y-6 pb-12">
           {/* Progress Header */}
-          <div className="p-3.5 rounded-xl bg-[#17171b] border border-white/5 flex items-center justify-between text-xs font-jp">
+          <div className="p-3.5 rounded-xl bg-[#17171b] border border-white/5 flex items-center justify-between text-xs">
             <div className="flex items-center gap-3">
               <span className="font-bold text-white">
-                第 {currentIndex + 1} / {questions.length} 問
+                Question {currentIndex + 1} / {questions.length}
               </span>
               <span className="text-stone-500">•</span>
-              <span className="text-[#e57a6f] truncate max-w-xs font-mincho">
+              <span className="text-[#e57a6f] truncate max-w-xs font-medium">
                 {scopeSummaryText}
               </span>
             </div>
@@ -509,15 +508,15 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
               </div>
               <div className="flex items-center gap-1.5 font-medium text-emerald-400">
                 <Check size={13} />
-                <span>{correctCount}正解</span>
+                <span>{correctCount} Correct</span>
               </div>
             </div>
           </div>
 
           {/* Question Card */}
           <div className="p-8 md:p-12 rounded-2xl bg-[#17171b] border border-white/5 text-center space-y-3">
-            <div className="text-[11px] font-mincho text-[#e57a6f]">
-              〔 {currentQ.subPrompt} 〕
+            <div className="text-xs font-medium text-[#e57a6f]">
+              {currentQ.subPrompt}
             </div>
 
             <div className="text-5xl md:text-7xl font-bold text-white py-2 font-mincho tracking-wider">
@@ -526,14 +525,14 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
 
             <div className="flex items-center justify-center gap-2 pt-1">
               <AudioButton text={currentQ.audioText} size="md" />
-              <span className="text-xs text-stone-400 font-jp">発音を聴く</span>
+              <span className="text-xs text-stone-400">Listen</span>
             </div>
           </div>
 
           {/* Options Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {currentQ.options.map((option, idx) => {
-              const letter = ['ア', 'イ', 'ウ', 'エ'][idx];
+              const letter = ['A', 'B', 'C', 'D'][idx];
               let optionStyle = 'bg-[#17171b] border-white/5 hover:border-white/20 text-white';
 
               if (isAnswered) {
@@ -555,7 +554,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                   className={`p-4 rounded-xl border text-left font-medium text-base transition-all flex items-center justify-between ${optionStyle}`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded bg-white/5 flex items-center justify-center text-xs font-mincho text-stone-400">
+                    <span className="w-6 h-6 rounded bg-white/5 flex items-center justify-center text-xs font-mono text-stone-400">
                       {letter}
                     </span>
                     <span className="font-mincho">{option}</span>
@@ -579,7 +578,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                 onClick={handleNext}
                 className="w-full py-3.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-sm"
               >
-                <span>{currentIndex + 1 === questions.length ? '採点結果を表示 (Results)' : '次の問題へ (Next Question)'}</span>
+                <span>{currentIndex + 1 === questions.length ? 'View Results' : 'Next Question'}</span>
                 <ArrowRight size={15} />
               </button>
             </div>
@@ -591,13 +590,13 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
       {quizState === 'result' && (
         <div className="p-8 rounded-2xl bg-[#17171b] border border-white/5 space-y-6 text-center pb-12">
           <div className="w-14 h-14 rounded-full bg-[#131316] text-[#e57a6f] border border-white/10 flex items-center justify-center mx-auto">
-            <span className="font-mincho text-2xl font-bold">印</span>
+            <span className="font-mincho text-2xl font-bold">漢</span>
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-2xl font-bold text-white tracking-tight font-jp">漢字演習終了 (Drill Complete)</h2>
-            <p className="text-xs text-stone-400 font-jp">
-              出題範囲: <strong className="text-stone-200">{scopeSummaryText}</strong>
+            <h2 className="text-2xl font-bold text-white tracking-tight">Kanji Drill Complete</h2>
+            <p className="text-xs text-stone-400">
+              Scope: <strong className="text-stone-200">{scopeSummaryText}</strong>
             </p>
           </div>
 
@@ -607,21 +606,21 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
               <div className="text-2xl font-bold text-white font-mincho">
                 {Math.round((correctCount / questions.length) * 100)}%
               </div>
-              <div className="text-[11px] text-stone-400 mt-0.5 font-jp">正答率</div>
+              <div className="text-[11px] text-stone-400 mt-0.5">Accuracy</div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#131316] border border-white/5">
               <div className="text-2xl font-bold text-emerald-400 font-mincho">
                 {correctCount} / {questions.length}
               </div>
-              <div className="text-[11px] text-stone-400 mt-0.5 font-jp">正解数</div>
+              <div className="text-[11px] text-stone-400 mt-0.5">Score</div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#131316] border border-white/5">
               <div className="text-2xl font-bold text-stone-300 font-mono">
                 {Math.floor(elapsedSeconds / 60)}:{(elapsedSeconds % 60).toString().padStart(2, '0')}
               </div>
-              <div className="text-[11px] text-stone-400 mt-0.5 font-jp">所要時間</div>
+              <div className="text-[11px] text-stone-400 mt-0.5">Time</div>
             </div>
           </div>
 
@@ -632,7 +631,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
               className="flex-1 py-2.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white font-medium text-xs flex items-center justify-center gap-2 transition-colors shadow-sm"
             >
               <RotateCcw size={14} />
-              <span>もう一度演習</span>
+              <span>Try Again</span>
             </button>
 
             {mistakes.length > 0 && (
@@ -641,36 +640,36 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                 className="flex-1 py-2.5 rounded-xl bg-[#222227] hover:bg-[#2a2a32] text-stone-200 border border-white/10 font-medium text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 <RotateCcw size={14} />
-                <span>誤答の{mistakes.length}問を再挑戦</span>
+                <span>Retry {mistakes.length} Mistakes</span>
               </button>
             )}
 
             <button
               onClick={() => setQuizState('setup')}
-              className="px-4 py-2.5 rounded-xl bg-[#131316] hover:bg-[#1a1a20] text-stone-400 hover:text-white font-medium text-xs border border-white/5 transition-colors font-jp"
+              className="px-4 py-2.5 rounded-xl bg-[#131316] hover:bg-[#1a1a20] text-stone-400 hover:text-white font-medium text-xs border border-white/5 transition-colors"
             >
-              設定変更
+              Settings
             </button>
           </div>
 
           {/* Review Mistakes Section */}
           <div className="space-y-3 pt-4 border-t border-white/5 text-left">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2 font-jp">
-                <span>解答一覧 (Review Questions)</span>
-                <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-stone-400 font-jp">
-                  {userAnswers.length}問
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <span>Question Review</span>
+                <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-stone-400">
+                  {userAnswers.length}
                 </span>
               </h3>
 
-              <div className="flex items-center gap-1 bg-[#131316] p-1 rounded-lg border border-white/5 text-xs font-jp">
+              <div className="flex items-center gap-1 bg-[#131316] p-1 rounded-lg border border-white/5 text-xs">
                 <button
                   onClick={() => setReviewFilter('all')}
                   className={`px-2.5 py-1 rounded font-medium transition-all ${
                     reviewFilter === 'all' ? 'bg-[#222227] text-white' : 'text-stone-400 hover:text-white'
                   }`}
                 >
-                  全問 ({userAnswers.length})
+                  All ({userAnswers.length})
                 </button>
                 <button
                   onClick={() => setReviewFilter('mistakes')}
@@ -678,7 +677,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                     reviewFilter === 'mistakes' ? 'bg-[#c53d33]/20 text-[#e57a6f]' : 'text-stone-400 hover:text-white'
                   }`}
                 >
-                  誤答のみ ({mistakes.length})
+                  Mistakes ({mistakes.length})
                 </button>
               </div>
             </div>
@@ -702,7 +701,7 @@ export default function KanjiQuiz({ initialChapter = 'all', onBackToExplorer = n
                       <div>
                         <div className="text-sm font-bold text-white">{ans.question.item.meaning}</div>
                         <div className="text-[11px] text-stone-400 font-jp">
-                          音: {ans.question.item.onyomi || '—'} | 訓: {ans.question.item.kunyomi || '—'}
+                          On: {ans.question.item.onyomi || '—'} | Kun: {ans.question.item.kunyomi || '—'}
                         </div>
                       </div>
                     </div>

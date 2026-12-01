@@ -418,13 +418,13 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mincho text-[#e57a6f]">〔 語彙学習 〕</span>
-              <span className="text-[11px] px-2 py-0.5 rounded border border-white/10 bg-white/5 text-stone-300 font-medium font-jp">
-                {filteredWords.length}語
+              <span className="text-xs font-medium text-[#e57a6f]">VOCABULARY STUDIO</span>
+              <span className="text-[11px] px-2 py-0.5 rounded border border-white/10 bg-white/5 text-stone-300 font-medium">
+                {filteredWords.length} words
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{currentTitle}</h1>
-            <p className="text-xs text-stone-400 font-jp">学習したい課を選択し、単語カードまたは連続音声学習を開始できます。</p>
+            <p className="text-xs text-stone-400">Select chapters to browse flashcards or launch hands-free Listen & Learn audio playback.</p>
           </div>
 
           {/* Master Actions */}
@@ -447,7 +447,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
               }`}
             >
               <Headphones size={14} className={isAudioPlaying ? 'text-white' : 'text-[#e57a6f]'} />
-              <span>{isAudioPlaying ? '一時停止 (Pause)' : '連続音声再生 (Autoplay)'}</span>
+              <span>{isAudioPlaying ? 'Pause Audio' : 'Listen & Learn'}</span>
             </button>
 
             {/* Practice Quiz */}
@@ -456,7 +456,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
               className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white font-medium text-xs shadow-sm transition-all"
             >
               <Play size={13} className="fill-white" />
-              <span>問題練習 (Quiz)</span>
+              <span>Practice Quiz</span>
             </button>
 
             {/* View Toggle */}
@@ -468,7 +468,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                 }`}
               >
                 <Layers size={13} />
-                <span>カード</span>
+                <span>Cards</span>
               </button>
               <button
                 onClick={() => setViewMode('grid')}
@@ -477,7 +477,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                 }`}
               >
                 <List size={13} />
-                <span>一覧</span>
+                <span>List</span>
               </button>
             </div>
           </div>
@@ -486,10 +486,10 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
         {/* ================= MULTI-CHAPTER SELECTION TOOLBAR ================= */}
         <div className="pt-3 border-t border-white/5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-medium text-stone-300 flex items-center gap-1.5 font-jp">
-              <span>学習範囲の選択:</span>
+            <span className="font-medium text-stone-300 flex items-center gap-1.5">
+              <span>Select Scope:</span>
               <span className="text-[11px] text-stone-400 font-normal">
-                ({selectedChapters.length}課 選択中 • 計{chapterWords.length}語)
+                ({selectedChapters.length} chapters • {chapterWords.length} words)
               </span>
             </span>
 
@@ -503,7 +503,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                     : 'bg-[#18181c] text-stone-400 border-white/5 hover:text-white'
                 }`}
               >
-                全24課
+                All 24 Lessons
               </button>
               <button
                 onClick={selectBasic1}
@@ -513,7 +513,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                     : 'bg-[#18181c] text-stone-400 border-white/5 hover:text-white'
                 }`}
               >
-                初級1 (1–11)
+                Basic 1 (1–11)
               </button>
               <button
                 onClick={selectBasic2}
@@ -523,7 +523,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                     : 'bg-[#18181c] text-stone-400 border-white/5 hover:text-white'
                 }`}
               >
-                初級2 (12–24)
+                Basic 2 (12–24)
               </button>
               <button
                 onClick={() => setIncludeAdverbs(!includeAdverbs)}
@@ -533,13 +533,13 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                     : 'bg-[#18181c] text-stone-400 border-white/5 hover:text-white'
                 }`}
               >
-                副詞 {includeAdverbs ? '✓' : ''}
+                Adverbs {includeAdverbs ? '✓' : ''}
               </button>
               <button
                 onClick={clearSelection}
                 className="px-2 py-1 rounded-lg font-medium text-[11px] text-stone-500 hover:text-stone-300 transition-colors"
               >
-                解除
+                Clear
               </button>
             </div>
           </div>
@@ -559,7 +559,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                       : 'bg-[#18181c] border-white/5 text-stone-400 hover:border-white/20 hover:text-white'
                   }`}
                 >
-                  <span className="font-mincho">第{ch}課</span>
+                  <span>Ch {ch}</span>
                   <span className={`text-[10px] px-1.5 py-0.2 rounded ${
                     isSelected ? 'bg-black/20 text-white' : 'bg-white/5 text-stone-400'
                   }`}>
@@ -584,9 +584,9 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                 <Headphones size={15} />
               </div>
               <div className="min-w-0">
-                <div className="font-bold text-sm text-white truncate font-jp">連続音声再生 (Audio Player)</div>
-                <div className="text-xs text-stone-400 font-jp">
-                  第 {currentAudioIndex + 1} / {filteredWords.length} 語 • {Math.round(((currentAudioIndex + 1) / filteredWords.length) * 100)}% 完了
+                <div className="font-bold text-sm text-white truncate">Listen & Learn Audio Player</div>
+                <div className="text-xs text-stone-400">
+                  Word {currentAudioIndex + 1} of {filteredWords.length} • {Math.round(((currentAudioIndex + 1) / filteredWords.length) * 100)}% complete
                 </div>
               </div>
             </div>
@@ -594,24 +594,24 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
             {/* Stable Status Indicator & Close */}
             <div className="flex items-center gap-2 shrink-0">
               <div className="w-40 sm:w-44 text-center shrink-0">
-                <span className={`inline-block w-full text-[10px] font-medium font-jp px-2 py-1 rounded border text-center truncate ${
+                <span className={`inline-block w-full text-[10px] font-medium px-2 py-1 rounded border text-center truncate ${
                   audioPhase === 'japanese' ? 'bg-[#c53d33]/15 text-[#e57a6f] border-[#c53d33]/30 animate-pulse' :
                   audioPhase === 'delay' ? 'bg-amber-500/10 text-amber-300 border-amber-500/20' :
                   audioPhase === 'english' ? 'bg-white/10 text-white border-white/20 animate-pulse' :
                   isAudioPaused ? 'bg-[#222227] text-stone-400 border-white/5' :
                   'bg-[#222227] text-stone-400 border-white/5'
                 }`}>
-                  {audioPhase === 'japanese' ? '🇯🇵 日本語音声' :
-                   audioPhase === 'delay' ? (practiceDirection === 'en_to_jp' ? `⏳ 想起 (${recallDelaySec}秒)` : `⏳ 推測 (${recallDelaySec}秒)`) :
-                   audioPhase === 'english' ? '🇬🇧 英語解説' :
-                   isAudioPaused ? '⏸️ 一時停止' : '待機中'}
+                  {audioPhase === 'japanese' ? 'Playing Japanese' :
+                   audioPhase === 'delay' ? (practiceDirection === 'en_to_jp' ? `Recall Pause (${recallDelaySec}s)` : `Guess Pause (${recallDelaySec}s)`) :
+                   audioPhase === 'english' ? 'Playing English' :
+                   isAudioPaused ? 'Paused' : 'Ready'}
                 </span>
               </div>
 
               <button
                 onClick={stopListenLearn}
                 className="p-1 rounded-lg text-stone-500 hover:text-white hover:bg-white/5 transition-colors shrink-0"
-                title="閉じる"
+                title="Close"
               >
                 ✕
               </button>
@@ -623,7 +623,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
             <div className="flex flex-wrap items-center gap-2">
               {/* Practice Direction Toggle */}
               <div className="flex items-center gap-1 bg-[#1c1c20] p-1 rounded-lg border border-white/5 shrink-0">
-                <span className="text-stone-400 text-[11px] px-1 font-jp">順序:</span>
+                <span className="text-stone-400 text-[11px] px-1">Order:</span>
                 <button
                   onClick={() => handleDirectionChange('jp_to_en')}
                   className={`px-2 py-0.5 rounded text-[11px] font-medium transition-all ${
@@ -631,9 +631,9 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                       ? 'bg-[#c53d33] text-white'
                       : 'text-stone-400 hover:text-white'
                   }`}
-                  title="日本語から英語へ"
+                  title="Japanese first, then English"
                 >
-                  日 ➔ 英
+                  JP ➔ EN
                 </button>
                 <button
                   onClick={() => handleDirectionChange('en_to_jp')}
@@ -642,15 +642,15 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                       ? 'bg-[#c53d33] text-white'
                       : 'text-stone-400 hover:text-white'
                   }`}
-                  title="英語から日本語へ"
+                  title="English first, then Japanese"
                 >
-                  英 ➔ 日
+                  EN ➔ JP
                 </button>
               </div>
 
               {/* Speed selector */}
               <div className="flex items-center gap-1 bg-[#1c1c20] p-1 rounded-lg border border-white/5 shrink-0">
-                <span className="text-stone-400 text-[11px] px-1 font-jp">速度:</span>
+                <span className="text-stone-400 text-[11px] px-1">Speed:</span>
                 {[
                   { val: 0.75, label: '0.75x' },
                   { val: 1.0, label: '1.0x' },
@@ -674,7 +674,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
 
               {/* Recall Gap Selector */}
               <div className="flex items-center gap-1 bg-[#1c1c20] px-2 py-1 rounded-lg border border-white/5 shrink-0">
-                <span className="text-stone-400 text-[11px] font-jp">待機間隔:</span>
+                <span className="text-stone-400 text-[11px]">Wait:</span>
                 {[1.0, 1.5, 2.5].map(sec => (
                   <button
                     key={sec}
@@ -683,7 +683,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                       recallDelaySec === sec ? 'bg-[#c53d33] text-white' : 'text-stone-400 hover:text-white'
                     }`}
                   >
-                    {sec}秒
+                    {sec}s
                   </button>
                 ))}
               </div>
@@ -699,7 +699,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
               }`}
             >
               <Repeat size={12} />
-              <span>反復 {isLooping ? 'ON' : 'OFF'}</span>
+              <span>Loop {isLooping ? 'ON' : 'OFF'}</span>
             </button>
           </div>
 
@@ -737,7 +737,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
               <button
                 onClick={skipAudioPrev}
                 className="w-9 h-9 rounded-xl bg-[#1c1c20] hover:bg-[#26262c] text-stone-300 flex items-center justify-center transition-all border border-white/5"
-                title="前へ"
+                title="Previous"
               >
                 <SkipBack size={15} />
               </button>
@@ -749,11 +749,11 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                   } else if (isAudioPaused) {
                     resumeListenLearn();
                   } else {
-                    startListenLearn(currentAudioIndex);
+                    startListenLearn(cardIndex);
                   }
                 }}
                 className="w-10 h-10 rounded-xl bg-[#c53d33] hover:bg-[#b12f26] text-white flex items-center justify-center shadow-sm transition-all"
-                title={isAudioPlaying ? '一時停止' : '再生'}
+                title={isAudioPlaying ? 'Pause' : 'Play'}
               >
                 {isAudioPlaying ? <Pause size={17} /> : <Play size={17} className="fill-white ml-0.5" />}
               </button>
@@ -761,7 +761,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
               <button
                 onClick={skipAudioNext}
                 className="w-9 h-9 rounded-xl bg-[#1c1c20] hover:bg-[#26262c] text-stone-300 flex items-center justify-center transition-all border border-white/5"
-                title="次へ"
+                title="Next"
               >
                 <SkipForward size={15} />
               </button>
@@ -769,7 +769,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
               <button
                 onClick={stopListenLearn}
                 className="w-9 h-9 rounded-xl bg-[#1c1c20] hover:bg-[#c53d33]/20 text-stone-400 hover:text-[#e57a6f] flex items-center justify-center transition-all border border-white/5 ml-1"
-                title="停止"
+                title="Stop"
               >
                 <Square size={13} />
               </button>
@@ -786,11 +786,11 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
         </div>
       )}
 
-      {/* ================= VIEW 1: 3D FLASHCARD (JAPANESE TANGOCHO) ================= */}
+      {/* ================= VIEW 1: 3D FLASHCARD ================= */}
       {viewMode === 'flashcard' && currentWord ? (
         <div className="space-y-5">
-          <div className="flex items-center justify-between text-xs text-stone-400 px-1 font-jp">
-            <span>第 {cardIndex + 1} / {filteredWords.length} 枚</span>
+          <div className="flex items-center justify-between text-xs text-stone-400 px-1">
+            <span>Card {cardIndex + 1} / {filteredWords.length}</span>
             <div className="flex items-center gap-3">
               <label className="flex items-center gap-1.5 cursor-pointer select-none">
                 <input 
@@ -799,7 +799,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                   onChange={(e) => setShowRomaji(e.target.checked)}
                   className="rounded border-stone-700 bg-stone-900 text-[#c53d33] focus:ring-[#c53d33]"
                 />
-                <span>ローマ字 (Romaji)</span>
+                <span>Romaji</span>
               </label>
               <button 
                 onClick={() => toggleMastered(currentWord.id)}
@@ -810,12 +810,12 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                 }`}
               >
                 <Check size={12} />
-                <span>{masteredList.includes(currentWord.id) ? '習得済 (Mastered)' : '習得済みにする'}</span>
+                <span>{masteredList.includes(currentWord.id) ? 'Mastered' : 'Mark Mastered'}</span>
               </button>
             </div>
           </div>
 
-          {/* The Flashcard - Modern Japanese Tangocho Template */}
+          {/* The Flashcard */}
           <div 
             onClick={() => setIsFlipped(!isFlipped)} 
             className="w-full h-84 card-perspective cursor-pointer select-none group"
@@ -823,14 +823,13 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
             <div className={`flashcard-inner ${isFlipped ? 'flipped' : ''}`}>
               {/* Front of card: Japanese */}
               <div className="flashcard-front bg-gradient-to-b from-[#19191e] to-[#141417] border border-white/10 group-hover:border-white/20 rounded-3xl relative shadow-2xl p-6 sm:p-8 flex flex-col justify-between">
-                {/* Traditional Tangocho Ring Binder Grommet */}
                 <div className="w-5 h-5 rounded-full bg-[#121214] border-2 border-white/25 shadow-inner absolute top-3 left-1/2 -translate-x-1/2 flex items-center justify-center">
                   <div className="w-1.5 h-1.5 rounded-full bg-white/10"></div>
                 </div>
 
                 <div className="w-full flex items-center justify-between pt-2">
                   <span className="hanko-badge text-[10px]">
-                    〔 日本語単語 〕
+                    JAPANESE WORD
                   </span>
                   <div onClick={(e) => e.stopPropagation()}>
                     <AudioButton text={currentWord.japanese || currentWord.kana} size="md" />
@@ -849,29 +848,28 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                   )}
 
                   {currentWord.chapterOrigin && (
-                    <div className="mt-4 inline-block text-[10px] px-3 py-0.5 rounded-full bg-white/5 text-stone-400 border border-white/5 font-jp">
+                    <div className="mt-4 inline-block text-[10px] px-3 py-0.5 rounded-full bg-white/5 text-stone-400 border border-white/5">
                       {currentWord.chapterOrigin}
                     </div>
                   )}
                 </div>
 
                 <div className="w-full text-center pb-1">
-                  <span className="text-[11px] text-stone-500 font-mincho tracking-wider">
-                    「 タップして英訳を表示 • Click to flip 」
+                  <span className="text-[11px] text-stone-500 tracking-wider">
+                    Tap card to reveal English meaning
                   </span>
                 </div>
               </div>
 
               {/* Back of card: English & Details */}
               <div className="flashcard-back bg-gradient-to-b from-[#1c1c22] to-[#16161a] border border-white/10 group-hover:border-white/20 rounded-3xl relative shadow-2xl p-6 sm:p-8 flex flex-col justify-between">
-                {/* Traditional Tangocho Ring Binder Grommet */}
                 <div className="w-5 h-5 rounded-full bg-[#121214] border-2 border-white/25 shadow-inner absolute top-3 left-1/2 -translate-x-1/2 flex items-center justify-center">
                   <div className="w-1.5 h-1.5 rounded-full bg-white/10"></div>
                 </div>
 
                 <div className="w-full flex items-center justify-between pt-2">
                   <span className="hanko-badge text-[10px]">
-                    〔 英語解説 〕
+                    ENGLISH MEANING
                   </span>
                   <div onClick={(e) => e.stopPropagation()}>
                     <AudioButton text={currentWord.japanese || currentWord.kana} size="md" />
@@ -883,7 +881,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                     {currentWord.english}
                   </div>
 
-                  <div className="pt-2 text-xs text-stone-300 font-jp flex items-center justify-center gap-2">
+                  <div className="pt-2 text-xs text-stone-300 flex items-center justify-center gap-2">
                     <span className="font-mincho text-white font-medium text-sm">
                       {currentWord.japanese || currentWord.kana}
                     </span>
@@ -894,8 +892,8 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                 </div>
 
                 <div className="w-full text-center pb-1">
-                  <span className="text-[11px] text-stone-500 font-mincho tracking-wider">
-                    「 タップして表面へ戻る • Click to flip back 」
+                  <span className="text-[11px] text-stone-500 tracking-wider">
+                    Tap card to flip back
                   </span>
                 </div>
               </div>
@@ -909,7 +907,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1c1c20] hover:bg-[#26262c] text-stone-200 font-medium text-xs border border-white/5 transition-all"
             >
               <ChevronLeft size={15} />
-              <span>前へ (Prev)</span>
+              <span>Prev</span>
             </button>
 
             <button
@@ -919,17 +917,17 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                 setIsFlipped(false);
               }}
               className="p-2.5 rounded-xl bg-[#1c1c20] hover:bg-[#26262c] text-stone-400 hover:text-white border border-white/5 text-xs font-medium flex items-center gap-1"
-              title="ランダム"
+              title="Random word"
             >
               <Shuffle size={13} />
-              <span>ランダム</span>
+              <span>Shuffle</span>
             </button>
 
             <button
               onClick={handleNextCard}
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1c1c20] hover:bg-[#26262c] text-stone-200 font-medium text-xs border border-white/5 transition-all"
             >
-              <span>次へ (Next)</span>
+              <span>Next</span>
               <ChevronRight size={15} />
             </button>
           </div>
@@ -944,7 +942,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
             <Search size={15} className="absolute left-3.5 top-3.5 text-stone-500" />
             <input
               type="text"
-              placeholder="日本語・英語・ローマ字で単語を検索..."
+              placeholder="Search words in Japanese, English, or Romaji..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 bg-[#17171b] border border-white/10 rounded-xl text-xs text-white placeholder-stone-500 focus:outline-none focus:border-[#c53d33]"
@@ -976,7 +974,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                         {word.japanese || word.kana}
                       </span>
                       {word.chapterOrigin && (
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/5 text-stone-400 font-jp">
+                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/5 text-stone-400">
                           {word.chapterOrigin}
                         </span>
                       )}
@@ -999,7 +997,7 @@ export default function VocabLearn({ onStartPractice, activeChapter = 1, current
                           ? 'text-emerald-400 bg-emerald-500/10'
                           : 'text-stone-600 hover:text-stone-400'
                       }`}
-                      title={masteredList.includes(word.id) ? '習得済' : '習得済みにする'}
+                      title={masteredList.includes(word.id) ? 'Mastered' : 'Mark as mastered'}
                     >
                       <Check size={13} />
                     </button>

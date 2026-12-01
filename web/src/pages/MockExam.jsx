@@ -229,11 +229,10 @@ export default function MockExam() {
           {/* Header */}
           <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-vermilion-500/10 border border-vermilion-500/30 text-vermilion-400 text-xs font-bold tracking-wider">
-              <span>〔 模擬試験 〕</span>
               <span>OFFICIAL JLPT N5 SIMULATOR</span>
             </div>
             <h1 className="text-3xl md:text-4xl font-semibold font-mincho text-washi-50 tracking-tight">
-              日本語能力試験 N5 総合模擬試験
+              JLPT N5 Full Mock Exam
             </h1>
             <p className="text-xs md:text-sm text-washi-400 max-w-xl mx-auto leading-relaxed">
               Every attempt dynamically draws a randomized set of <strong className="text-vermilion-400">Hard & Very Hard questions</strong> from our 130+ official textbook exam pool. Shuffled questions and options ensure zero repetitive patterns.
@@ -262,15 +261,14 @@ export default function MockExam() {
                 }`}
               >
                 <div className="absolute top-3 right-3 text-[10px] font-bold px-2 py-0.5 rounded-md bg-vermilion-500 text-white">
-                  推奨
+                  Recommended
                 </div>
                 <div className="flex items-center gap-2 text-vermilion-400 font-bold text-sm mb-1">
-                  <span>〔 最難関 〕</span>
                   <span>Very Hard</span>
                 </div>
                 <div className="text-xs text-washi-100 font-medium">30 Questions • 25 Mins</div>
                 <p className="text-[11px] text-washi-400 mt-2 leading-relaxed">
-                  Star [★] sentence ordering, 授受動詞 (あげる/くれる/もらう), tricky particles (までに, しか), and special kanji readings.
+                  Star [★] sentence ordering, giving/receiving verbs (あげる/くれる/もらう), tricky particles (までに, しか), and special kanji readings.
                 </p>
               </div>
 
@@ -288,7 +286,6 @@ export default function MockExam() {
                 }`}
               >
                 <div className="flex items-center gap-2 text-washi-200 font-bold text-sm mb-1">
-                  <span>〔 難関 〕</span>
                   <span>Hard</span>
                 </div>
                 <div className="text-xs text-washi-100 font-medium">25 Questions • 25 Mins</div>
@@ -311,8 +308,7 @@ export default function MockExam() {
                 }`}
               >
                 <div className="flex items-center gap-2 text-washi-200 font-bold text-sm mb-1">
-                  <span>〔 星並べ 〕</span>
-                  <span>Star Reorder</span>
+                  <span>Star Reorder [★]</span>
                 </div>
                 <div className="text-xs text-washi-100 font-medium">15 Questions • 15 Mins</div>
                 <p className="text-[11px] text-washi-400 mt-2 leading-relaxed">
@@ -326,19 +322,19 @@ export default function MockExam() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#121214] border border-white/5 text-center">
             <div>
               <div className="text-[11px] text-washi-400">Question Pool</div>
-              <div className="text-lg font-bold text-washi-100 mt-0.5">{masterPool.length} 題</div>
+              <div className="text-lg font-bold text-washi-100 mt-0.5">{masterPool.length}</div>
             </div>
             <div>
               <div className="text-[11px] text-washi-400">Random Draw</div>
-              <div className="text-lg font-bold text-vermilion-400 mt-0.5">{examQuestionCount} 題</div>
+              <div className="text-lg font-bold text-vermilion-400 mt-0.5">{examQuestionCount}</div>
             </div>
             <div>
               <div className="text-[11px] text-washi-400">Time Limit</div>
-              <div className="text-lg font-bold text-washi-100 mt-0.5">{timeLimitMinutes} 分</div>
+              <div className="text-lg font-bold text-washi-100 mt-0.5">{timeLimitMinutes} mins</div>
             </div>
             <div>
               <div className="text-[11px] text-washi-400">Passing Mark</div>
-              <div className="text-lg font-bold text-matcha-400 mt-0.5">60% (基準)</div>
+              <div className="text-lg font-bold text-matcha-400 mt-0.5">60%</div>
             </div>
           </div>
 
@@ -356,7 +352,7 @@ export default function MockExam() {
             className="w-full py-4 rounded-2xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-bold text-sm shadow-xl shadow-vermilion-500/20 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 cursor-pointer"
           >
             <Play size={16} className="fill-white" />
-            <span>試験を開始する • Start Final Test</span>
+            <span>Start Final Test</span>
           </button>
         </div>
       )}
@@ -369,7 +365,7 @@ export default function MockExam() {
             {/* Left: Progress info */}
             <div className="flex items-center gap-3 text-xs">
               <span className="font-bold text-washi-50 text-sm">
-                第 {currentIndex + 1} 問 <span className="text-washi-500 font-normal">/ {examQuestions.length}</span>
+                Question {currentIndex + 1} <span className="text-washi-500 font-normal">/ {examQuestions.length}</span>
               </span>
               <span className="text-washi-600">•</span>
               <span className="hanko-badge text-[10px]">
@@ -400,7 +396,7 @@ export default function MockExam() {
                 title="Flag for review"
               >
                 <Flag size={14} className={flaggedQuestions.has(currentIndex) ? 'fill-amber-400 text-amber-400' : ''} />
-                <span className="hidden sm:inline">要見直し</span>
+                <span className="hidden sm:inline">Flag</span>
               </button>
 
               <button
@@ -408,28 +404,28 @@ export default function MockExam() {
                 onClick={() => setShowSubmitConfirm(true)}
                 className="px-3.5 py-2 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-bold text-xs shadow-md shadow-vermilion-500/20 cursor-pointer transition-colors"
               >
-                提出する • Submit
+                Submit
               </button>
             </div>
           </div>
 
-          {/* Interactive Question Jump Palette (1 to 25/30) */}
+          {/* Interactive Question Jump Palette */}
           <div className="p-3.5 rounded-2xl bg-[#17171b] border border-white/5 space-y-2">
             <div className="flex items-center justify-between text-[11px] text-washi-400">
-              <span className="font-medium">設問一覧 (Palette):</span>
+              <span className="font-medium">Question Palette:</span>
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-matcha-500"></span>
-                  <span>解答済 ({answeredCount})</span>
+                  <span>Answered ({answeredCount})</span>
                 </span>
                 <span className="flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-white/20"></span>
-                  <span>未解答 ({unansweredCount})</span>
+                  <span>Unanswered ({unansweredCount})</span>
                 </span>
                 {flaggedQuestions.size > 0 && (
                   <span className="flex items-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span>要見直し ({flaggedQuestions.size})</span>
+                    <span>Flagged ({flaggedQuestions.size})</span>
                   </span>
                 )}
               </div>
@@ -471,11 +467,11 @@ export default function MockExam() {
             {/* Category / Badge */}
             <div className="flex items-center justify-between">
               <span className="hanko-badge text-xs">
-                〔 {currentQ.category} 〕
+                {currentQ.category}
               </span>
 
               {currentQ.audioText && (
-                <AudioButton text={currentQ.audioText} size="sm" label="発音を聞く" />
+                <AudioButton text={currentQ.audioText} size="sm" label="Listen" />
               )}
             </div>
 
@@ -491,7 +487,7 @@ export default function MockExam() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {currentQ.options.map((option, optIdx) => {
               const isSelected = userAnswers[currentIndex] === optIdx;
-              const katakanaLabels = ['ア', 'イ', 'ウ', 'エ'];
+              const optionLabels = ['A', 'B', 'C', 'D'];
 
               return (
                 <button
@@ -510,7 +506,7 @@ export default function MockExam() {
                         ? 'bg-vermilion-500 text-white'
                         : 'bg-white/5 text-washi-400 group-hover:text-white'
                     }`}>
-                      {katakanaLabels[optIdx] || optIdx + 1}
+                      {optionLabels[optIdx] || optIdx + 1}
                     </span>
                     <span className="text-base sm:text-lg font-medium font-jp">
                       {option}
@@ -540,7 +536,7 @@ export default function MockExam() {
               }`}
             >
               <ArrowLeft size={16} />
-              <span>前の問題 • Prev</span>
+              <span>Prev</span>
             </button>
 
             {currentIndex + 1 < examQuestions.length ? (
@@ -549,7 +545,7 @@ export default function MockExam() {
                 onClick={() => setCurrentIndex(prev => prev + 1)}
                 className="px-6 py-3 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-bold text-xs shadow-md shadow-vermilion-500/20 flex items-center gap-2 transition-all cursor-pointer"
               >
-                <span>次の問題 • Next</span>
+                <span>Next</span>
                 <ArrowRight size={16} />
               </button>
             ) : (
@@ -559,7 +555,7 @@ export default function MockExam() {
                 className="px-6 py-3 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-bold text-xs shadow-md shadow-vermilion-500/20 flex items-center gap-2 transition-all cursor-pointer"
               >
                 <Check size={16} />
-                <span>最終提出 • Submit</span>
+                <span>Submit Exam</span>
               </button>
             )}
           </div>
@@ -573,18 +569,18 @@ export default function MockExam() {
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-xl font-bold font-mincho text-washi-50">試験を提出しますか？</h3>
+                  <h3 className="text-xl font-bold font-mincho text-washi-50">Submit Mock Exam?</h3>
                   <p className="text-xs text-washi-400">
                     You have answered <strong className="text-matcha-400">{answeredCount}</strong> of <strong className="text-washi-100">{examQuestions.length}</strong> questions.
                   </p>
                   {unansweredCount > 0 && (
                     <div className="p-3 rounded-xl bg-vermilion-500/10 border border-vermilion-500/20 text-vermilion-300 text-xs font-medium">
-                      ⚠️ 未解答の設問が {unansweredCount} 問残っています。
+                      Warning: {unansweredCount} questions are still unanswered.
                     </div>
                   )}
                   {flaggedQuestions.size > 0 && (
                     <div className="text-xs text-amber-300">
-                      🚩 要見直しとしてマークされた設問: {flaggedQuestions.size} 問
+                      Flagged for review: {flaggedQuestions.size} questions
                     </div>
                   )}
                 </div>
@@ -595,14 +591,14 @@ export default function MockExam() {
                     onClick={() => setShowSubmitConfirm(false)}
                     className="flex-1 py-3 rounded-xl bg-[#121214] hover:bg-white/5 text-washi-300 font-medium text-xs border border-white/10 cursor-pointer"
                   >
-                    試験を続ける • Continue
+                    Continue
                   </button>
                   <button
                     type="button"
                     onClick={submitExam}
                     className="flex-1 py-3 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-bold text-xs shadow-md shadow-vermilion-500/20 cursor-pointer"
                   >
-                    確定して提出 • Submit
+                    Confirm & Submit
                   </button>
                 </div>
               </div>
@@ -630,13 +626,13 @@ export default function MockExam() {
                   ? 'bg-matcha-500/15 border-matcha-500/30 text-matcha-300'
                   : 'bg-vermilion-500/15 border-vermilion-500/30 text-vermilion-300'
               }`}>
-                {isPassed ? '〔 合格 〕 JLPT N5 PASSED' : '〔 不合格 〕 NOT PASSED'}
+                {isPassed ? 'JLPT N5 PASSED' : 'NOT PASSED'}
               </span>
               <h1 className="text-3xl md:text-4xl font-semibold font-mincho text-washi-50 pt-2">
-                模擬試験 結果報告書
+                Mock Exam Report
               </h1>
               <p className="text-xs text-washi-400">
-                Official N5 Passing Threshold: 60% • Selected Challenge: {selectedDifficulty.toUpperCase()}
+                Official N5 Passing Threshold: 60% • Challenge: {selectedDifficulty.toUpperCase()}
               </p>
             </div>
           </div>
@@ -647,28 +643,28 @@ export default function MockExam() {
               <div className={`text-3xl font-bold font-mincho ${isPassed ? 'text-matcha-400' : 'text-vermilion-400'}`}>
                 {scorePct}%
               </div>
-              <div className="text-xs text-washi-400 mt-1">正解率 (Accuracy)</div>
+              <div className="text-xs text-washi-400 mt-1">Accuracy</div>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#121214] border border-white/5">
               <div className="text-3xl font-bold font-mincho text-washi-100">
                 {correctCount} / {examQuestions.length}
               </div>
-              <div className="text-xs text-washi-400 mt-1">得点 (Score)</div>
+              <div className="text-xs text-washi-400 mt-1">Score</div>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#121214] border border-white/5">
               <div className="text-3xl font-bold font-mincho text-washi-100">
                 {formatTimer(timeLimitMinutes * 60 - secondsLeft)}
               </div>
-              <div className="text-xs text-washi-400 mt-1">所要時間 (Time)</div>
+              <div className="text-xs text-washi-400 mt-1">Time</div>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#121214] border border-white/5">
               <div className="text-3xl font-bold font-mincho text-vermilion-400">
                 {examQuestions.length - correctCount}
               </div>
-              <div className="text-xs text-washi-400 mt-1">誤答数 (Mistakes)</div>
+              <div className="text-xs text-washi-400 mt-1">Mistakes</div>
             </div>
           </div>
 
@@ -676,7 +672,7 @@ export default function MockExam() {
           <div className="p-5 rounded-2xl bg-[#121214] border border-white/5 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold text-washi-400 uppercase tracking-wider">
               <BarChart2 size={15} className="text-vermilion-400" />
-              <span>分野別成績 (Section Breakdown):</span>
+              <span>Section Breakdown:</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -702,7 +698,7 @@ export default function MockExam() {
             </div>
           </div>
 
-          {/* Action Buttons: Generate New Random Exam / Configure */}
+          {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -710,7 +706,7 @@ export default function MockExam() {
               className="flex-1 py-4 rounded-2xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-bold text-xs shadow-xl shadow-vermilion-500/20 flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               <Shuffle size={16} />
-              <span>もう一度挑戦する • Generate Fresh Exam</span>
+              <span>Generate Fresh Exam</span>
             </button>
 
             <button
@@ -718,7 +714,7 @@ export default function MockExam() {
               onClick={() => setExamState('intro')}
               className="px-6 py-4 rounded-2xl bg-[#121214] hover:bg-white/5 text-washi-300 font-medium text-xs border border-white/10 cursor-pointer"
             >
-              難易度を変更 • Change Settings
+              Change Settings
             </button>
           </div>
 
@@ -726,9 +722,9 @@ export default function MockExam() {
           <div className="space-y-4 pt-4 border-t border-white/10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <h3 className="text-sm font-bold text-washi-100 flex items-center gap-2">
-                <span>解答解説 (Question Review & Explanations)</span>
+                <span>Question Review & Explanations</span>
                 <span className="text-xs px-2 py-0.5 rounded-full bg-white/5 text-washi-400">
-                  {examQuestions.length} 題
+                  {examQuestions.length}
                 </span>
               </h3>
 
@@ -741,7 +737,7 @@ export default function MockExam() {
                     reviewFilter === 'all' ? 'bg-vermilion-500 text-white font-bold' : 'text-washi-400 hover:text-washi-200'
                   }`}
                 >
-                  すべて ({examQuestions.length})
+                  All ({examQuestions.length})
                 </button>
                 <button
                   type="button"
@@ -750,7 +746,7 @@ export default function MockExam() {
                     reviewFilter === 'mistakes' ? 'bg-vermilion-500 text-white font-bold' : 'text-washi-400 hover:text-washi-200'
                   }`}
                 >
-                  間違えた問題 ({examQuestions.length - correctCount})
+                  Mistakes ({examQuestions.length - correctCount})
                 </button>
                 {flaggedQuestions.size > 0 && (
                   <button
@@ -760,7 +756,7 @@ export default function MockExam() {
                       reviewFilter === 'flagged' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-washi-400 hover:text-washi-200'
                     }`}
                   >
-                    要見直し ({flaggedQuestions.size})
+                    Flagged ({flaggedQuestions.size})
                   </button>
                 )}
               </div>
@@ -780,7 +776,7 @@ export default function MockExam() {
                   const selectedIdx = userAnswers[q.originalIndex];
                   const isCorrect = selectedIdx === q.correctIndex;
                   const isAnswered = selectedIdx !== undefined;
-                  const katakanaLabels = ['ア', 'イ', 'ウ', 'エ'];
+                  const optionLabels = ['A', 'B', 'C', 'D'];
 
                   return (
                     <div
@@ -811,7 +807,7 @@ export default function MockExam() {
                               ? 'bg-matcha-500/20 text-matcha-300 border border-matcha-500/30'
                               : 'bg-vermilion-500/20 text-vermilion-300 border border-vermilion-500/30'
                           }`}>
-                            {isCorrect ? '正解 ✓' : isAnswered ? '不正解 ✗' : '無解答'}
+                            {isCorrect ? 'Correct ✓' : isAnswered ? 'Incorrect ✗' : 'Unanswered'}
                           </span>
                         </div>
                       </div>
@@ -841,15 +837,15 @@ export default function MockExam() {
                             >
                               <div className="flex items-center gap-2">
                                 <span className="font-mono text-[10px] font-bold text-washi-400">
-                                  {katakanaLabels[oIdx] || oIdx + 1}.
+                                  {optionLabels[oIdx] || oIdx + 1}.
                                 </span>
                                 <span className="font-jp">{opt}</span>
                               </div>
                               {isOptionCorrect && (
-                                <span className="text-[10px] font-bold text-matcha-400">正解 (CORRECT)</span>
+                                <span className="text-[10px] font-bold text-matcha-400">CORRECT</span>
                               )}
                               {wasSelected && !isOptionCorrect && (
-                                <span className="text-[10px] font-bold text-vermilion-400">あなたの回答</span>
+                                <span className="text-[10px] font-bold text-vermilion-400">YOUR ANSWER</span>
                               )}
                             </div>
                           );
@@ -860,8 +856,7 @@ export default function MockExam() {
                       {q.explanation && (
                         <div className="p-3.5 rounded-xl bg-[#121214] border border-white/5 text-xs text-washi-300 space-y-1">
                           <div className="font-bold text-washi-100 flex items-center gap-1.5">
-                            <span className="text-vermilion-400 font-mincho">〔 解説 〕</span>
-                            <span>Grammar / Rule Analysis:</span>
+                            <span className="text-vermilion-400">Explanation:</span>
                           </div>
                           <p className="leading-relaxed whitespace-pre-line text-washi-300">
                             {q.explanation}

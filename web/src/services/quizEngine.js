@@ -176,3 +176,80 @@ export function generateKanaQuiz(kanaList, fullPool, count = 10, mode = 'kana_to
   });
 }
 
+/**
+ * Generate Verbs Practice Quiz
+ * Supports meaning recognition, listening, -te / dictionary form conjugation, and verb groups.
+ */
+export function generateVerbQuiz(verbList, fullPool, count = 15, mode = 'jp_to_en') {
+  if (!verbList || verbList.length === 0) return [];
+
+  const shuffled = [...verbList].sort(() => 0.5 - Math.random());
+  const selected = shuffled.slice(0, Math.min(count, shuffled.length));
+
+  const GROUP_LABELS = {
+    group1: 'Group 1 (u-verb)',
+    group2: 'Group 2 (ru-verb)',
+    group3: 'Group 3 (Irregular)'
+  };
+
+  return selected.map((item, index) => {
+    const otherPool = fullPool.filter(v => v.id !== item.id && v.english !== item.english && v.masu !== item.masu);
+    const distractorPool = [...otherPool].sort(() => 0.5 - Math.random()).slice(0, 3);
+
+    let prompt = item.masu;
+    let subPrompt = 'Select the correct English meaning:';
+    let correctAnswer = '';
+    let options = [];
+    const audioText = item.masu;
+
+    if (mode === 'jp_to_en') {
+      prompt = item.masu;
+      subPrompt = 'Select the correct English meaning:';
+      correctAnswer = item.english;
+      const wrong = distractorPool.map(d => d.english);
+      options = [correctAnswer, ...wrong].sort(() => 0.5 - Math.random());
+    } else if (mode === 'en_to_jp') {
+      prompt = item.english;
+      subPrompt = 'Select the matching Japanese verb:';
+      correctAnswer = item.masu;
+      const wrong = distractorPool.map(d => d.masu);
+      options = [correctAnswer, ...wrong].sort(() => 0.5 - Math.random());
+    } else if (mode === 'audio') {
+      prompt = 'Listen to the Verb';
+      subPrompt = 'Play the audio and choose the English meaning:';
+      correctAnswer = item.english;
+      const wrong = distractorPool.map(d => d.english);
+      options = [correctAnswer, ...wrong].sort(() => 0.5 - Math.random());
+    } else if (mode === 'te_form') {
+      prompt = item.masu;
+      subPrompt = `Meaning: "${item.english}" — Select the -te form:`;
+      correctAnswer = item.te;
+      const wrongPool = otherPool.filter(v => v.te !== item.te).sort(() => 0.5 - Math.random()).slice(0, 3);
+      options = [correctAnswer, ...wrongPool.map(d => d.te)].sort(() => 0.5 - Math.random());
+    } else if (mode === 'dict_form') {
+      prompt = item.masu;
+      subPrompt = `Meaning: "${item.english}" — Select the Dictionary form:`;
+      correctAnswer = item.dict;
+      const wrongPool = otherPool.filter(v => v.dict !== item.dict).sort(() => 0.5 - Math.random()).slice(0, 3);
+      options = [correctAnswer, ...wrongPool.map(d => d.dict)].sort(() => 0.5 - Math.random());
+    } else if (mode === 'group') {
+      prompt = item.masu;
+      subPrompt = `Dictionary: ${item.dict} (${item.english}) — Identify the Verb Group:`;
+      correctAnswer = GROUP_LABELS[item.group];
+      options = Object.values(GROUP_LABELS);
+    }
+
+    return {
+      id: `verb_q_${index + 1}`,
+      item,
+      prompt,
+      subPrompt,
+      mode,
+      correctAnswer,
+      options,
+      correctIndex: options.indexOf(correctAnswer),
+      audioText
+    };
+  });
+}
+

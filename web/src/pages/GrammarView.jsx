@@ -19,17 +19,17 @@ export default function GrammarView() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 animate-fadeIn pb-12">
-      {/* Header - Modern Japanese Bento Banner */}
+      {/* Header */}
       <div className="bento-box p-6 md:p-8 space-y-3 relative overflow-hidden">
         <div className="kamon-watermark">文</div>
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-mincho font-medium">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#c53d33]/10 border border-[#c53d33]/30 text-[#e57a6f] text-xs font-medium">
           <FileText size={13} />
-          <span>〔 文法解説 〕 GRAMMAR HANDBOOK</span>
+          <span>GRAMMAR HANDBOOK</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold font-mincho text-white tracking-tight">
-          第{currentGrammar?.chapter}課: {currentGrammar?.title}
+          Lesson {currentGrammar?.chapter}: {currentGrammar?.title}
         </h1>
-        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-2xl font-jp">
+        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-2xl">
           {currentGrammar?.description}
         </p>
       </div>
@@ -46,7 +46,7 @@ export default function GrammarView() {
                 : 'bg-[#17171b] border-white/5 text-stone-400 hover:text-white hover:border-white/20'
             }`}
           >
-            <span className="font-mincho">第{ch}課</span>
+            <span>Lesson {ch}</span>
           </button>
         ))}
       </div>
@@ -61,12 +61,12 @@ export default function GrammarView() {
             {/* Title & Badge */}
             <div className="flex items-start justify-between gap-4 border-b border-white/5 pb-3">
               <div className="flex items-center gap-2.5">
-                <span className="w-7 h-7 rounded-lg bg-[#c53d33]/15 text-[#e57a6f] border border-[#c53d33]/25 font-mincho font-bold text-xs flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-lg bg-[#c53d33]/15 text-[#e57a6f] border border-[#c53d33]/25 font-bold text-xs flex items-center justify-center shrink-0">
                   {idx + 1}
                 </span>
                 <h3 className="text-lg font-bold font-mincho text-white">{point.title}</h3>
               </div>
-              <span className="hanko-badge text-[10px]">〔 文型規則 〕</span>
+              <span className="hanko-badge text-[10px]">PATTERN</span>
             </div>
 
             {/* Formula Box */}
@@ -80,15 +80,15 @@ export default function GrammarView() {
             )}
 
             {/* Explanation */}
-            <p className="text-xs md:text-sm text-stone-300 leading-relaxed font-jp">
+            <p className="text-xs md:text-sm text-stone-300 leading-relaxed">
               {point.explanation}
             </p>
 
             {/* Example Sentences */}
             {point.examples && point.examples.length > 0 && (
               <div className="space-y-2.5 pt-2 border-t border-white/5">
-                <div className="text-[11px] font-bold text-stone-400 font-mincho">
-                  例文 (Example Sentences):
+                <div className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+                  Example Sentences:
                 </div>
                 <div className="space-y-2">
                   {point.examples.map((ex, exIdx) => (

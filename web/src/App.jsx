@@ -9,6 +9,7 @@ import ConvoView from './pages/ConvoView';
 import KanjiExplorer from './pages/KanjiExplorer';
 import KanaSoundboard from './pages/KanaSoundboard';
 import MockExam from './pages/MockExam';
+import VerbsView from './pages/VerbsView';
 import { storageService } from './services/storageService';
 import audioService from './services/audioService';
 
@@ -18,11 +19,18 @@ export default function App() {
   const [streak, setStreak] = useState(storageService.getStreak());
   const [quizConfig, setQuizConfig] = useState(null);
   const [activeChapterForLearn, setActiveChapterForLearn] = useState(1);
+  const [verbsInitialView, setVerbsInitialView] = useState('learn');
 
   // Trigger practice from dashboard or learning tab
   const handleStartPractice = (config) => {
     setQuizConfig(config);
     setActiveTab('vocab-quiz');
+  };
+
+  // Navigate to Verbs Learn or Practice view
+  const handleOpenVerbs = (view = 'learn') => {
+    setVerbsInitialView(view);
+    setActiveTab('verbs');
   };
 
   return (
@@ -34,6 +42,9 @@ export default function App() {
           setActiveTab(tab);
           if (tab === 'vocab-quiz') {
             setQuizConfig(null);
+          }
+          if (tab === 'verbs') {
+            setVerbsInitialView('learn');
           }
         }}
         streak={streak}
@@ -47,6 +58,7 @@ export default function App() {
           <Dashboard 
             setActiveTab={setActiveTab} 
             onStartPractice={handleStartPractice}
+            onOpenVerbs={handleOpenVerbs}
           />
         )}
 
@@ -54,6 +66,14 @@ export default function App() {
           <VocabLearn 
             onStartPractice={handleStartPractice}
             activeChapter={activeChapterForLearn}
+            currentRate={currentRate}
+            setCurrentRate={setCurrentRate}
+          />
+        )}
+
+        {activeTab === 'verbs' && (
+          <VerbsView
+            initialView={verbsInitialView}
             currentRate={currentRate}
             setCurrentRate={setCurrentRate}
           />
@@ -97,18 +117,18 @@ export default function App() {
       {/* Minimalist Japanese Footer */}
       <footer className="border-t border-white/5 bg-[#0e0e10]/90 py-6 px-4 mt-auto text-center text-xs text-stone-500 space-y-2">
         <div className="flex flex-wrap items-center justify-center gap-2.5">
-          <span className="font-mincho text-stone-400">日本語能力試験 N5 完全対策</span>
+          <span className="font-jp text-stone-400">にほんご N5</span>
           <span>•</span>
           <span>JLPT N5 Prep Master</span>
           <span>•</span>
-          <span>全24課 • 漢字110 • 聴解・文法</span>
+          <span>24 Lessons • Verbs Studio • 110 Kanji • Listening & Grammar</span>
           <span>•</span>
           <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-stone-800 text-stone-400 border border-white/5">
-            v0.0.3
+            v0.0.4
           </span>
         </div>
         <div className="text-[11px] text-stone-600">
-          Designed for focused, distraction-free Japanese language acquisition.
+          Designed for focused, beginner-friendly Japanese study.
         </div>
       </footer>
     </div>
